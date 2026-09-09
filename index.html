@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARKA — Business-First Social Media & Marketing</title>
+<meta name="description" content="حركة تساعد البيزنس على بناء Social Media و Content بمنهج يبدأ من أهداف البيزنس، الجمهور، السوق، والرسالة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0A0A0A; --bg2:#121212; --bg3:#181818; --panel:#141414;
+  --line:#232320; --line2:#2e2e2a;
+  --tx:#F5F5F2; --tx2:#A4A4A0; --tx3:#666662;
+  --lime:#C7F36B; --lime2:#DDE8C4; --lime-dim:rgba(199,243,107,.16);
+  --disp:'Archivo',sans-serif; --body:'Tajawal','Manrope',sans-serif; --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1360px;
+  --r:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:var(--body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--lime);color:#0A0A0A}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+section{scroll-margin-top:80px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+/* Arabic wrapper */
+.ar{direction:rtl;text-align:right;font-family:var(--body)}
+.ar h1,.ar h2,.ar h3,.ar .disp{font-family:var(--body);font-weight:900;font-stretch:100%;font-variation-settings:normal;letter-spacing:0;line-height:1.15}
+
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:900;font-stretch:118%;font-variation-settings:'wdth' 118;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.dot{color:var(--lime);font-style:normal}
+.outline{color:transparent;-webkit-text-stroke:1.5px rgba(245,245,242,.85)}
+@supports not (-webkit-text-stroke:1px black){.outline{color:var(--tx2)}}
+
+/* section label */
+.slabel{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2);margin-bottom:clamp(20px,3vw,34px)}
+.slabel::before{content:"";width:8px;height:8px;background:var(--lime);flex:none}
+.slabel b{color:var(--lime);font-weight:500}
+
+/* reveals */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.lm{display:block;overflow:hidden}
+.lm>span{display:block;transform:translateY(112%);transition:transform 1.05s var(--ease);transition-delay:var(--d,0s)}
+.in .lm>span,.lm.in>span{transform:none}
+
+/* grain */
+.grain{position:fixed;inset:-60%;width:220%;height:220%;pointer-events:none;z-index:96;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation:grain 9s steps(8) infinite}
+@keyframes grain{
+ 0%{transform:translate(0,0)}12%{transform:translate(-4%,-6%)}25%{transform:translate(3%,-3%)}
+ 38%{transform:translate(-5%,4%)}50%{transform:translate(4%,6%)}62%{transform:translate(-3%,2%)}
+ 75%{transform:translate(5%,-4%)}88%{transform:translate(-2%,5%)}100%{transform:translate(0,0)}}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:320;background:transparent}
+.progress i{display:block;height:100%;background:var(--lime);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px rgba(199,243,107,.6)}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;height:68px;display:flex;align-items:center;
+  border-bottom:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s;
+  opacity:0;transform:translateY(-12px);direction:ltr}
+body.loaded .nav{opacity:1;transform:none;transition:background .4s,border-color .4s,opacity .8s var(--ease) .2s,transform .8s var(--ease) .2s}
+.nav.scrolled{background:rgba(10,10,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,56px);width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:20px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.logo i{width:8px;height:8px;background:var(--lime);font-style:normal;transition:transform .4s var(--ease)}
+.logo:hover i{transform:rotate(45deg)}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
+.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2);position:relative;padding:6px 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover{color:var(--tx)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--lime);color:#0A0A0A;padding:11px 18px;border-radius:8px;font-weight:700;transition:transform .3s var(--ease),box-shadow .3s,background .3s;display:inline-flex;align-items:center;gap:8px}
+.nav-cta .wa-icon{width:14px;height:14px;display:inline-block;vertical-align:middle}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(199,243,107,.28);background:#d8fb8a}
+.burger{display:none;flex-direction:column;gap:6px;padding:10px;z-index:340}
+.burger span{display:block;width:24px;height:2px;background:var(--tx);transition:transform .4s var(--ease),opacity .3s}
+body.menu-open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;background:var(--bg);z-index:330;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;
+  clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden;direction:ltr}
+body.menu-open .mnav{clip-path:inset(0 0 0 0);visibility:visible}
+.mnav a{font-family:var(--disp);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(2.2rem,9vw,4rem);line-height:1.14;color:var(--tx);display:flex;align-items:baseline;gap:16px;opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s}
+.mnav a small{font-family:var(--mono);font-size:11px;color:var(--lime);letter-spacing:.2em}
+.mnav a:hover{color:var(--lime)}
+body.menu-open .mnav a{opacity:1;transform:none}
+body.menu-open .mnav a:nth-child(1){transition-delay:.12s}body.menu-open .mnav a:nth-child(2){transition-delay:.18s}
+body.menu-open .mnav a:nth-child(3){transition-delay:.24s}body.menu-open .mnav a:nth-child(4){transition-delay:.3s}
+body.menu-open .mnav a:nth-child(5){transition-delay:.36s}
+body.menu-open .mnav a:nth-child(6){transition-delay:.42s}
+.mnav-meta{margin-top:6vh;color:var(--tx3);direction:ltr}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:clip;padding-top:110px}
+.hero-gridbg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(245,245,242,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(245,245,242,.045) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 78%)}
+.hero-glow{position:absolute;width:64vw;height:64vw;right:-18vw;top:-22vw;background:radial-gradient(circle,rgba(199,243,107,.09),transparent 62%);animation:breathe 9s ease-in-out infinite alternate;pointer-events:none}
+.hero-glow2{position:absolute;width:38vw;height:38vw;left:-14vw;bottom:-8vw;background:radial-gradient(circle,rgba(221,232,196,.05),transparent 60%);pointer-events:none}
+@keyframes breathe{from{transform:scale(1);opacity:.8}to{transform:scale(1.08);opacity:1}}
+.chip{position:absolute;z-index:3;will-change:transform}
+.chip>i{display:flex;align-items:center;gap:8px;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2);
+  border:1px solid var(--line2);background:rgba(18,18,18,.82);padding:9px 15px;border-radius:999px;animation:chipFloat 9s ease-in-out infinite alternate;animation-delay:var(--fd,0s);direction:ltr}
+.chip i::before{content:"";width:5px;height:5px;background:var(--lime);border-radius:50%}
+@keyframes chipFloat{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+.hero-inner{position:relative;z-index:4;width:100%}
+.hero-status{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--tx2);margin-bottom:clamp(22px,3.5vh,42px);opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease) .35s,transform .9s var(--ease) .35s;direction:ltr}
+body.loaded .hero-status{opacity:1;transform:none}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);position:relative;flex:none}
+.pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--lime);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.hero-status .sep{color:var(--tx3)}
+.hero-status .open{color:var(--lime)}
+
+/* Hero headline - Arabic */
+.hero-h1{font-family:var(--body);font-weight:900;font-stretch:100%;font-variation-settings:normal;letter-spacing:0;line-height:1.05;font-size:clamp(2.8rem,9vw,8rem);margin-bottom:clamp(28px,4.5vh,56px);direction:rtl;text-align:right;text-transform:none}
+.hero-h1 .amp{color:var(--lime);font-style:normal;margin-right:.12em}
+.hero-h1 .line{display:block}
+.hero-h1 .dim{color:var(--tx2);opacity:.6}
+
+.hero-foot{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:40px;align-items:end;padding-bottom:clamp(30px,5vh,60px);opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .95s,transform 1s var(--ease) .95s}
+body.loaded .hero-foot{opacity:1;transform:none}
+.hero-lead{font-size:clamp(1.15rem,1.9vw,1.5rem);font-weight:700;line-height:1.5;margin-bottom:14px}
+.hero-sub{color:var(--tx2);max-width:52ch;margin-bottom:clamp(24px,3.5vh,36px);line-height:1.7}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:clamp(22px,3vh,32px)}
+.cred{color:var(--tx3);direction:ltr}
+.cred b{color:var(--lime);font-weight:500}
+.hero-side{display:flex;justify-content:flex-end;align-items:flex-end;gap:34px;direction:ltr}
+.hero-mini{display:flex;flex-direction:column;align-items:center;gap:0;color:var(--tx3)}
+.hero-mini .mc{width:9px;height:9px;border:1px solid var(--line2);border-radius:50%;transition:all .4s}
+.hero-mini .mc:last-child{background:var(--lime);border-color:var(--lime);box-shadow:0 0 14px rgba(199,243,107,.5)}
+.hero-mini .ml{width:1px;height:16px;background:var(--line2)}
+.hero-mini .mt{font-family:var(--mono);font-size:9px;letter-spacing:.3em;margin-top:12px;writing-mode:vertical-rl;color:var(--tx3)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tx3)}
+.scroll-cue .sc-line{width:1px;height:52px;background:var(--line2);position:relative;overflow:hidden}
+.scroll-cue .sc-line::after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--lime);animation:scrollcue 2.2s var(--ease) infinite}
+@keyframes scrollcue{to{top:110%}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--lime);color:#0A0A0A;font-family:var(--disp);font-weight:800;font-stretch:115%;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:17px 26px;border-radius:var(--r);transition:transform .35s var(--ease),box-shadow .35s,background .35s;direction:ltr}
+.btn .arr{transition:transform .35s var(--ease);font-family:var(--body)}
+.btn .wa-icon{width:16px;height:16px;display:inline-block;vertical-align:middle}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 34px rgba(199,243,107,.28);background:#d8fb8a}
+.btn:hover .arr{transform:translateX(5px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:12px;border:1px solid #3a3a35;color:var(--tx);font-family:var(--disp);font-weight:800;font-stretch:115%;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:17px 26px;border-radius:var(--r);transition:transform .35s var(--ease),border-color .35s,color .35s;direction:ltr}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--lime);color:var(--lime)}
+
+/* marquee */
+.marquee{position:relative;z-index:4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;overflow:hidden;background:rgba(10,10,10,.6);direction:ltr}
+.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq-group{display:flex;align-items:center;gap:0}
+.mq-group span{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--tx2);padding:0 26px;white-space:nowrap}
+.mq-group em{color:var(--lime);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ SECTION HEADS ============ */
+.sec{padding:clamp(90px,13vh,160px) 0;position:relative}
+.sec-alt{background:var(--bg2)}
+.sec-head{margin-bottom:clamp(44px,7vh,80px)}
+.sec-head h2{font-size:clamp(2.2rem,5.6vw,4.8rem);margin-bottom:18px}
+.sec-head h2.ar-h{font-family:var(--body);font-weight:900;text-transform:none;letter-spacing:0;line-height:1.15;font-size:clamp(2.2rem,5.6vw,4.5rem)}
+.sec-head .sub{color:var(--tx2);max-width:58ch;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.7}
+
+/* ============ CHAIN (positioning) ============ */
+.chain-scroll{height:270vh;position:relative}
+.chain-sticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,4vw,56px);max-width:var(--wrap);margin:0 auto}
+.chain-read{color:var(--tx3);margin-bottom:clamp(26px,4vh,44px);display:flex;gap:14px;align-items:center;direction:ltr}
+.chain-read b{color:var(--lime);font-weight:500}
+.chain-read .bar{flex:1;max-width:220px;height:1px;background:var(--line2);position:relative}
+.chain-read .bar i{position:absolute;inset:0;background:var(--lime);transform-origin:left;transform:scaleX(0)}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(6px,1.6vw,20px);row-gap:clamp(18px,3vh,30px);direction:ltr}
+.cnode{font-family:var(--disp);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(1.05rem,2.7vw,2.1rem);color:var(--tx3);position:relative;padding:6px 2px;transition:color .5s var(--ease),transform .5s var(--ease),text-shadow .5s;cursor:default;white-space:nowrap}
+.cnode small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--tx3);margin-bottom:6px;transition:color .5s}
+.cnode.passed{color:var(--tx2)}
+.cnode.current{color:var(--lime);transform:scale(1.09);text-shadow:0 0 30px rgba(199,243,107,.4)}
+.cnode.current small{color:var(--lime)}
+.carr{color:var(--tx3);font-family:var(--mono);font-size:clamp(.9rem,1.6vw,1.3rem);transition:color .5s;flex:none}
+.carr.passed{color:var(--lime)}
+.chain-note{margin-top:clamp(30px,5vh,54px);color:var(--tx2);max-width:46ch;font-size:clamp(.95rem,1.3vw,1.1rem);border-right:2px solid var(--lime);padding-right:18px;line-height:1.8;border-left:none;padding-left:0}
+
+/* ============ SERVICES ============ */
+.svc-list{border-top:1px solid var(--line)}
+.svc{position:relative;display:grid;grid-template-columns:90px 1fr 1.1fr 60px;gap:clamp(16px,3vw,44px);align-items:start;padding:clamp(26px,4vh,42px) clamp(8px,1.5vw,24px);border-bottom:1px solid var(--line);transition:background .45s var(--ease);overflow:hidden;direction:ltr}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lime);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
+.svc:hover{background:var(--bg3)}
+.svc:hover::before{transform:scaleY(1)}
+.svc-num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--tx3);padding-top:8px;transition:color .4s}
+.svc:hover .svc-num{color:var(--lime)}
+.svc h3{font-size:clamp(1.25rem,2.4vw,1.9rem);transition:transform .5s var(--ease),color .4s}
+.svc:hover h3{transform:translateX(10px)}
+.svc-desc{color:var(--tx3);transition:color .45s;max-width:52ch;direction:rtl;text-align:right;line-height:1.75;font-weight:500}
+.svc:hover .svc-desc{color:var(--tx2)}
+.svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;direction:ltr}
+.svc-tags span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line2);color:var(--tx3);padding:5px 10px;border-radius:5px;transition:border-color .4s,color .4s}
+.svc:hover .svc-tags span{border-color:rgba(199,243,107,.35);color:var(--tx2)}
+.svc-arr{font-size:22px;color:var(--tx3);justify-self:end;padding-top:6px;transition:transform .5s var(--ease),color .4s}
+.svc:hover .svc-arr{transform:translateX(8px);color:var(--lime)}
+
+/* ============ QUESTIONS ============ */
+.q-scroll{height:440vh}
+.q-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 clamp(20px,4vw,56px)}
+.q-read{color:var(--tx3);margin-bottom:5vh;display:flex;gap:12px;align-items:center;direction:ltr}
+.q-read b{color:var(--lime);font-weight:500}
+.q-stage{position:relative;width:100%;max-width:1100px;height:38vh;min-height:220px}
+.q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--body);font-weight:900;font-stretch:100%;text-transform:none;font-size:clamp(1.6rem,4.6vw,4rem);line-height:1.2;opacity:0;padding:0 4vw;will-change:transform,opacity;direction:rtl}
+.q.qo{color:transparent;-webkit-text-stroke:1.3px rgba(245,245,242,.8)}
+.q .qmark{color:var(--lime)}
+.think-out{text-align:center;color:var(--tx2);font-size:clamp(1rem,1.5vw,1.25rem);padding-top:20px;direction:rtl}
+.think-out b{color:var(--lime);font-weight:700}
+
+/* ============ FRAMEWORK ============ */
+.fw{position:relative;padding-right:clamp(34px,6vw,90px);padding-left:0;direction:rtl}
+.fw-line{position:absolute;right:8px;top:8px;bottom:8px;width:1px;background:var(--line2)}
+.fw-line i{position:absolute;inset:0;background:linear-gradient(var(--lime),rgba(199,243,107,.35));transform-origin:top;transform:scaleY(0);box-shadow:0 0 14px rgba(199,243,107,.5)}
+.fw-item{position:relative;display:grid;grid-template-columns:clamp(90px,12vw,170px) 1fr;gap:clamp(16px,3vw,40px);padding:clamp(30px,5.5vh,60px) 0;border-bottom:1px solid var(--line)}
+.fw-item:last-child{border-bottom:none}
+.fw-dot{position:absolute;right:calc(-1 * clamp(34px,6vw,90px) + 4px);top:calc(clamp(30px,5.5vh,60px) + 14px);width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:all .5s var(--ease)}
+.fw-item.on .fw-dot{background:var(--lime);border-color:var(--lime);box-shadow:0 0 16px rgba(199,243,107,.6)}
+.fw-num{font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:clamp(2.6rem,6.5vw,5.4rem);color:transparent;-webkit-text-stroke:1px #3c3c37;line-height:1;transition:all .6s var(--ease);direction:ltr}
+.fw-item.on .fw-num{-webkit-text-stroke:1px rgba(199,243,107,.65);text-shadow:0 0 34px rgba(199,243,107,.15)}
+.fw-item h3{font-size:clamp(1.3rem,2.6vw,2.1rem);margin-bottom:12px;transition:color .5s;direction:ltr;font-family:var(--disp);text-transform:uppercase;letter-spacing:-.01em;font-weight:900}
+.fw-item.on h3{color:var(--tx)}
+.fw-item p{color:var(--tx3);max-width:56ch;transition:color .5s;direction:rtl;text-align:right;line-height:1.8;font-size:1.05rem;font-weight:500}
+.fw-item.on p{color:var(--tx2)}
+.fw-item .fw-tag{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--tx3);border:1px solid var(--line2);padding:5px 10px;border-radius:5px;direction:ltr}
+.fw-item.on .fw-tag{color:var(--lime);border-color:rgba(199,243,107,.35)}
+
+/* ============ WORK / SELECTED THINKING ============ */
+.work-note{display:flex;align-items:center;gap:12px;color:var(--tx3);margin-top:26px;max-width:64ch;direction:rtl;line-height:1.8;font-weight:500}
+.work-note::before{content:"";width:22px;height:1px;background:var(--lime);flex:none}
+.thinking-list{margin-top:clamp(30px,5vh,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.think-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(30px,4vw,44px);transition:transform .5s var(--ease),border-color .5s,background .5s;overflow:hidden}
+.think-card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(199,243,107,.05),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
+.think-card:hover{transform:translateY(-6px);border-color:rgba(199,243,107,.4)}
+.think-card:hover::before{opacity:1}
+.think-num{font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,5vw,4rem);color:transparent;-webkit-text-stroke:1px rgba(199,243,107,.5);line-height:1;margin-bottom:24px;display:block;direction:ltr;font-stretch:120%}
+.think-label{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(199,243,107,.4);padding:5px 10px;border-radius:5px;margin-bottom:20px;direction:ltr}
+.think-card h3{font-family:var(--body);font-weight:900;font-size:clamp(1.3rem,2.2vw,1.7rem);margin-bottom:18px;line-height:1.35;direction:rtl;text-align:right;text-transform:none}
+.think-card .body{color:var(--tx2);direction:rtl;text-align:right;line-height:1.8;font-weight:500;margin-bottom:20px}
+.think-card .body b{color:var(--tx);font-weight:700}
+.think-list{list-style:none;padding:0;margin:0;direction:rtl;text-align:right}
+.think-list li{color:var(--tx2);font-size:.95rem;line-height:1.8;padding-right:20px;position:relative;margin-bottom:6px;font-weight:500}
+.think-list li::before{content:"";position:absolute;right:0;top:12px;width:8px;height:1px;background:var(--lime)}
+
+/* ============ CLIENT JOURNEY / HOW WE WORK ============ */
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,24px);position:relative}
+.journey::before{content:"";position:absolute;top:36px;left:20px;right:20px;height:1px;background:var(--line2)}
+.journey::after{content:"";position:absolute;top:36px;left:20px;right:20px;height:1px;background:var(--lime);transform-origin:right;transform:scaleX(0);transition:transform 1.6s var(--ease);box-shadow:0 0 10px rgba(199,243,107,.4)}
+.journey.in::after{transform:scaleX(1)}
+.journey-item{position:relative;text-align:center;padding-top:66px}
+.journey-item .j-dot{position:absolute;top:31px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:all .5s;z-index:2}
+.journey.in .journey-item.on .j-dot{background:var(--lime);border-color:var(--lime);box-shadow:0 0 14px rgba(199,243,107,.6)}
+.journey-item .j-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--lime);margin-bottom:10px;display:block;direction:ltr}
+.journey-item h3{font-family:var(--disp);font-weight:900;font-stretch:120%;text-transform:uppercase;font-size:clamp(.95rem,1.4vw,1.15rem);margin-bottom:12px;direction:ltr;color:var(--tx);transition:color .5s}
+.journey-item:not(.on) h3{color:var(--tx3)}
+.journey-item p{color:var(--tx3);font-size:.88rem;line-height:1.65;direction:rtl;text-align:center;font-weight:500;transition:color .5s}
+.journey-item.on p{color:var(--tx2)}
+
+/* ============ DIFF ============ */
+.diff-panels{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(16px,3vw,40px);align-items:stretch;margin:clamp(36px,6vh,60px) 0}
+.panel{border-radius:12px;padding:clamp(26px,4vw,46px);border:1px solid var(--line);background:var(--panel);position:relative;display:flex;flex-direction:column;gap:18px}
+.panel .tag{font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:10px;direction:ltr}
+.panel p{font-family:var(--body);font-weight:800;font-stretch:100%;text-transform:none;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.4;direction:rtl;text-align:right}
+.panel.old p{color:var(--tx3)}
+.panel.old .tag::before{content:"✕";color:var(--tx3);font-size:11px}
+.panel.new{border-color:rgba(199,243,107,.4);background:linear-gradient(160deg,rgba(199,243,107,.06),rgba(20,20,20,.4) 55%),var(--panel)}
+.panel.new p{color:var(--tx)}
+.panel.new .tag{color:var(--lime)}
+.panel.new .tag::before{content:"✓";color:var(--lime);font-size:11px}
+.panel.new::after{content:"";position:absolute;inset:-1px;border-radius:12px;box-shadow:0 0 44px rgba(199,243,107,.12);pointer-events:none}
+.diff-arrow{display:flex;align-items:center;font-size:clamp(1.4rem,3vw,2.2rem);color:var(--lime);direction:ltr}
+.diff-arrow .da-line{width:clamp(20px,3vw,44px);height:1px;background:var(--lime);position:relative;margin-right:10px;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .5s}
+.diff-arrow.in .da-line{transform:scaleX(1)}
+.diff-strip{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--tx3);margin-bottom:clamp(30px,5vh,50px);direction:ltr}
+.diff-strip b{color:var(--lime);font-weight:500}
+.diff-para{color:var(--tx2);max-width:62ch;margin:0 auto clamp(50px,8vh,80px);text-align:center;font-size:clamp(1rem,1.4vw,1.15rem);direction:rtl;line-height:1.9;font-weight:500}
+.venn{position:relative;height:clamp(360px,52vw,480px);max-width:780px;margin:0 auto;direction:ltr}
+.v-circ{position:absolute;width:53%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(199,243,107,.32);background:radial-gradient(circle,rgba(199,243,107,.07),transparent 68%);animation:vbreathe 12s ease-in-out infinite alternate;animation-delay:var(--vd,0s)}
+@keyframes vbreathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+.v-circ span{position:absolute;font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--tx2);white-space:nowrap}
+.v1{left:2%;top:3%}.v1 span{left:14%;top:16%}
+.v2{right:2%;top:3%}.v2 span{right:12%;top:16%}
+.v3{left:2%;bottom:3%}.v3 span{left:12%;bottom:15%}
+.v4{right:2%;bottom:3%}.v4 span{right:10%;bottom:15%}
+.v-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.v-core b{font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:clamp(1.5rem,3.4vw,2.4rem);letter-spacing:.1em;color:var(--lime);display:block;text-shadow:0 0 34px rgba(199,243,107,.35)}
+.v-core small{font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--tx2)}
+
+/* ============ PROCESS (kept for visual continuity) ============ */
+.proc{position:relative;padding-top:12px;direction:ltr}
+.proc-line{position:absolute;top:16px;left:4px;right:4px;height:1px;background:var(--line2)}
+.proc-line i{position:absolute;inset:0;background:var(--lime);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px rgba(199,243,107,.5)}
+.proc-list{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,2vw,28px)}
+.proc-item{position:relative;padding-top:44px;opacity:.45;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.proc-item.on{opacity:1;transform:none}
+.proc-item::before{content:"";position:absolute;top:11px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:all .5s}
+.proc-item.on::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 14px rgba(199,243,107,.6)}
+.proc-item .pn{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--tx3);display:block;margin-bottom:10px;transition:color .4s}
+.proc-item.on .pn{color:var(--lime)}
+.proc-item h3{font-size:clamp(.95rem,1.5vw,1.25rem);margin-bottom:10px}
+.proc-item p{font-size:.85rem;color:var(--tx3);line-height:1.55}
+.proc-item.on p{color:var(--tx2)}
+.proc-loop{margin-top:clamp(36px,6vh,60px);font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:14px}
+.proc-loop em{color:var(--lime);font-style:normal}
+
+/* ============ WHAT I BRING ============ */
+.bring-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,28px);margin-top:clamp(30px,5vh,50px)}
+.bring{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(26px,3.5vw,38px);transition:border-color .4s,transform .4s var(--ease)}
+.bring:hover{border-color:rgba(199,243,107,.35);transform:translateY(-4px)}
+.bring .b-icon{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--lime);margin-bottom:18px;display:block;direction:ltr}
+.bring h3{font-family:var(--disp);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(1rem,1.8vw,1.35rem);letter-spacing:-.01em;margin-bottom:14px;direction:ltr;color:var(--tx)}
+.bring p{color:var(--tx2);direction:rtl;text-align:right;line-height:1.8;font-weight:500}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:start}
+.about-copy p{color:var(--tx2);margin-bottom:20px;font-size:clamp(1rem,1.35vw,1.15rem);max-width:56ch;direction:rtl;text-align:right;line-height:1.9;font-weight:500}
+.about-copy p b{color:var(--tx);font-weight:700}
+.approach{margin-top:clamp(30px,5vh,48px);border-top:1px solid var(--line)}
+.approach li{display:flex;align-items:center;gap:18px;padding:16px 4px;border-bottom:1px solid var(--line);font-family:var(--body);font-weight:800;font-stretch:100%;text-transform:none;font-size:clamp(1rem,1.7vw,1.35rem);transition:padding-right .4s var(--ease),color .3s;direction:rtl;text-align:right}
+.approach li:hover{padding-right:20px;color:var(--lime)}
+.approach li i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--lime);letter-spacing:.18em;flex:none;direction:ltr}
+.notes{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(24px,3vw,36px);direction:rtl}
+.notes .nrow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.notes .nrow:last-of-type{border-bottom:none}
+.notes .nrow span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3);padding-top:3px;flex:none;direction:ltr}
+.notes .nrow b{font-size:.9rem;text-align:right;color:var(--tx2);font-weight:700;direction:rtl;line-height:1.6}
+.stamp{position:absolute;top:-24px;left:-12px;right:auto;transform:rotate(-6deg);border:1px solid rgba(199,243,107,.5);color:var(--lime);font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:10px 14px;border-radius:6px;background:rgba(10,10,10,.9);direction:ltr}
+.principles{margin-top:26px}
+.principles h4{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--tx3);margin-bottom:16px;direction:rtl;text-align:right}
+.principles li{display:flex;gap:14px;padding:9px 0;color:var(--tx2);font-size:.92rem;direction:rtl;text-align:right;font-weight:500}
+.principles li i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--lime);padding-top:4px;direction:ltr}
+.about-quote{margin-top:clamp(50px,8vh,80px);text-align:center;font-family:var(--body);font-weight:900;font-stretch:100%;text-transform:none;font-size:clamp(1.3rem,2.8vw,2.2rem);color:var(--tx2);direction:rtl;line-height:1.5;max-width:820px;margin-left:auto;margin-right:auto}
+.about-quote b{color:var(--lime);font-weight:900}
+
+/* ============ CAPABILITIES ============ */
+.caps-count{display:flex;align-items:baseline;gap:14px;margin-bottom:clamp(30px,5vh,50px);direction:ltr}
+.caps-count b{font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:clamp(3rem,7vw,5.5rem);color:var(--lime);line-height:1}
+.caps-count span{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--tx3);max-width:220px;line-height:1.9}
+.caps-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,80px);border-top:1px solid var(--line);direction:ltr}
+.caps-list li{display:flex;align-items:baseline;gap:18px;padding:clamp(15px,2.4vh,22px) 6px;border-bottom:1px solid var(--line);font-family:var(--disp);font-weight:800;font-stretch:114%;text-transform:uppercase;font-size:clamp(1.05rem,2.2vw,1.7rem);color:var(--tx2);transition:color .35s,padding-left .45s var(--ease)}
+.caps-list li i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--tx3);letter-spacing:.16em;transition:color .35s;flex:none}
+.caps-list li .ca{margin-left:auto;color:var(--lime);opacity:0;transform:translateX(-8px);transition:all .4s var(--ease);flex:none}
+.caps-list li:hover{color:var(--tx);padding-left:16px}
+.caps-list li:hover i{color:var(--lime)}
+.caps-list li:hover .ca{opacity:1;transform:none}
+
+/* ============ CERTIFICATIONS ============ */
+.cert-head{display:flex;align-items:flex-start;gap:24px;margin-bottom:clamp(30px,5vh,50px);direction:rtl}
+.cert-head p{color:var(--tx2);max-width:60ch;line-height:1.8;font-weight:500;font-size:clamp(1rem,1.3vw,1.1rem)}
+.cert-list{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,20px)}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,2.5vw,28px);transition:border-color .4s,transform .4s var(--ease),background .4s;display:flex;flex-direction:column;gap:12px}
+.cert:hover{border-color:rgba(199,243,107,.35);transform:translateY(-3px);background:var(--bg3)}
+.cert-name{font-family:var(--disp);font-weight:800;font-stretch:114%;text-transform:uppercase;font-size:clamp(.85rem,1.3vw,1.05rem);color:var(--tx);letter-spacing:-.01em;line-height:1.25;direction:ltr}
+.cert-provider{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);direction:ltr}
+.cert-view{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3);margin-top:auto;padding-top:8px;border-top:1px solid var(--line);transition:color .3s;display:flex;align-items:center;gap:8px;direction:ltr}
+.cert:hover .cert-view{color:var(--lime)}
+.cert-view span{transition:transform .3s}
+.cert:hover .cert-view span{transform:translateX(4px)}
+
+/* ============ BELIEF ============ */
+.belief{background:var(--bg2)}
+.belief-line{font-family:var(--body);font-weight:900;font-stretch:100%;text-transform:none;font-size:clamp(1.7rem,4.6vw,3.9rem);line-height:1.35;max-width:20ch;direction:rtl;text-align:right}
+.belief-line .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.belief-line .w>span{display:inline-block;transform:translateY(115%);transition:transform .7s var(--ease)}
+.belief-line.in .w>span{transform:none}
+.belief-line .hl{color:var(--lime)}
+.imp-list{margin-top:clamp(50px,9vh,90px);direction:ltr}
+.imp{display:flex;align-items:baseline;gap:clamp(16px,3vw,36px);padding:clamp(14px,2.6vh,24px) 0;border-bottom:1px solid var(--line)}
+.imp i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--tx3);flex:none}
+.imp b{font-family:var(--disp);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(1.9rem,6vw,5.2rem);line-height:1;color:var(--tx);transition:color .4s}
+.imp:hover b{color:var(--lime2)}
+.imp:last-child b{color:var(--lime)}
+.imp:last-child i{color:var(--lime)}
+.belief-foot{margin-top:clamp(30px,5vh,50px);color:var(--tx3);font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;direction:ltr}
+
+/* ============ WHAT HAPPENS NEXT ============ */
+.wn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(30px,5vh,50px)}
+.wn-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(26px,3.5vw,38px);position:relative;transition:border-color .4s,transform .4s var(--ease)}
+.wn-item:hover{border-color:rgba(199,243,107,.35);transform:translateY(-4px)}
+.wn-num{font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:clamp(2rem,4.5vw,3.5rem);color:transparent;-webkit-text-stroke:1px rgba(199,243,107,.5);line-height:1;margin-bottom:20px;display:block;direction:ltr}
+.wn-item h3{font-family:var(--disp);font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:clamp(.95rem,1.4vw,1.2rem);letter-spacing:-.01em;margin-bottom:14px;direction:ltr;color:var(--tx)}
+.wn-item p{color:var(--tx2);direction:rtl;text-align:right;line-height:1.8;font-weight:500}
+.wn-arrow{display:flex;align-items:center;justify-content:center;color:var(--lime);font-size:1.5rem;direction:ltr}
+.wn-wrap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(12px,2vw,20px);align-items:stretch;margin-top:clamp(30px,5vh,50px)}
+
+/* ============ CTA ============ */
+.cta{position:relative;overflow:clip;padding:clamp(110px,16vh,190px) 0 clamp(90px,12vh,150px)}
+.cta-gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(245,245,242,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,245,242,.035) 1px,transparent 1px);background-size:76px 76px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 100%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 100%,#000 20%,transparent 75%)}
+.cta-glow{position:absolute;left:50%;bottom:-30vw;transform:translateX(-50%);width:70vw;height:60vw;background:radial-gradient(ellipse,rgba(199,243,107,.1),transparent 62%);pointer-events:none}
+.cta-in{position:relative;z-index:2;max-width:900px}
+.cta h2{font-size:clamp(2.4rem,6.6vw,5.6rem);margin-bottom:26px}
+.cta h2.ar-h{font-family:var(--body);font-weight:900;text-transform:none;letter-spacing:0;line-height:1.15;direction:rtl;text-align:right}
+.cta .lead{color:var(--tx);font-size:clamp(1.1rem,1.8vw,1.4rem);font-weight:700;margin-bottom:12px;direction:rtl;line-height:1.7}
+.cta .sub{color:var(--tx2);max-width:54ch;margin-bottom:clamp(30px,5vh,44px);direction:rtl;line-height:1.9;font-weight:500}
+.cta-buttons{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,6vh,56px);direction:ltr}
+.contact-chips{display:flex;gap:14px;flex-wrap:wrap;direction:ltr}
+.cchip{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line2);border-radius:var(--r);padding:14px 20px;min-width:200px;transition:border-color .35s,transform .35s var(--ease),background .35s}
+.cchip.wa-primary{background:rgba(199,243,107,.08);border-color:rgba(199,243,107,.5)}
+.cchip span{font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--tx3)}
+.cchip b{font-size:.92rem;font-weight:700;color:var(--tx2);transition:color .35s;direction:ltr}
+.cchip.wa-primary b{color:var(--lime)}
+.cchip:hover{border-color:rgba(199,243,107,.7);transform:translateY(-3px);background:var(--bg3)}
+.cchip:hover b{color:var(--lime)}
+.cta-marquee{position:relative;z-index:1;margin-top:clamp(60px,10vh,110px);overflow:hidden;border-top:1px solid var(--line);padding:clamp(18px,3vh,30px) 0;direction:ltr}
+.cta-mq{display:flex;width:max-content;animation:mq 50s linear infinite}
+.cta-mq span{font-family:var(--disp);font-weight:900;font-stretch:120%;text-transform:uppercase;font-size:clamp(3.4rem,9vw,7.5rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(245,245,242,.22);white-space:nowrap;padding-right:40px}
+.cta-mq em{font-style:normal;color:var(--lime);-webkit-text-stroke:0}
+@supports not (-webkit-text-stroke:1px black){.cta-mq span{color:#2c2c28}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:clamp(50px,8vh,80px) 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(30px,5vw,70px);margin-bottom:clamp(40px,7vh,60px)}
+.foot-brand .logo{margin-bottom:16px;font-size:26px}
+.foot-brand p{color:var(--tx3);font-size:.92rem;max-width:34ch;direction:ltr}
+.foot-brand p b{color:var(--tx2);font-weight:600;display:block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.foot-col h5{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--tx3);margin-bottom:18px;direction:ltr}
+.foot-col a{display:block;color:var(--tx2);font-size:.95rem;padding:6px 0;transition:color .3s,padding-left .35s var(--ease);direction:ltr}
+.foot-col a:hover{color:var(--lime);padding-left:8px}
+.foot-social{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;direction:ltr}
+.foot-social a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:8px;padding:8px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2);transition:border-color .3s,color .3s}
+.foot-social a:hover{border-color:var(--lime);color:var(--lime)}
+.foot-social a.wa:hover{border-color:var(--lime);color:var(--lime)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3);direction:ltr}
+.foot-bottom a{color:var(--tx2);transition:color .3s}
+.foot-bottom a:hover{color:var(--lime)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .svc{grid-template-columns:54px 1fr 44px}
+  .svc-right{grid-column:2/3}
+  .case{grid-template-columns:1fr;align-items:start}
+  .case:nth-child(even) .case-media{order:0}
+  .about-grid{grid-template-columns:1fr}
+  .bring-grid{grid-template-columns:1fr}
+  .thinking-list{grid-template-columns:1fr 1fr}
+  .journey{grid-template-columns:repeat(5,1fr);gap:8px}
+  .wn-wrap{grid-template-columns:1fr;gap:16px}
+  .wn-arrow{transform:rotate(90deg);padding:8px 0}
+  .cert-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-foot{grid-template-columns:1fr}
+  .hero-side{display:none}
+  .chip{display:none}
+  .chip.keep{display:block}
+  .diff-panels{grid-template-columns:1fr}
+  .diff-arrow{transform:rotate(90deg);justify-content:center;padding:4px 0}
+  .proc-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;gap:22px}
+  .proc-item{min-width:210px;scroll-snap-align:start}
+  .caps-list{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .q-scroll{height:380vh}
+  .thinking-list{grid-template-columns:1fr}
+  .cert-list{grid-template-columns:1fr}
+  .journey{flex-direction:column;gap:24px}
+  .journey::before,.journey::after{display:none}
+  .journey-item{padding-top:0;padding-right:40px;text-align:right}
+  .journey-item .j-dot{left:0;top:6px;transform:none}
+  .journey-item h3,.journey-item p{text-align:right;direction:rtl}
+}
+@media(max-width:620px){
+  .chain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;text-align:center;justify-items:center}
+  .carr{display:none}
+  .case-grid{grid-template-columns:1fr}
+  .fw-item{grid-template-columns:1fr;gap:10px}
+  .fw-num{font-size:2.4rem}
+  .hero-h1{font-size:clamp(2.5rem,12.5vw,3.6rem)}
+  .stamp{left:8px}
+  .svc{grid-template-columns:40px 1fr 36px}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal,.lm>span{opacity:1 !important;transform:none !important}
+  .hero-status,.hero-foot{opacity:1;transform:none}
+  .nav{opacity:1;transform:none}
+  .belief-line .w>span{transform:none}
+  .q{position:static !important;opacity:1 !important;transform:none !important;margin:14px 0}
+  .q-stage{height:auto;display:block}
+  .q-scroll,.chain-scroll{height:auto}
+  .q-sticky,.chain-sticky{position:static;min-height:0;padding:40px 20px}
+  .grain{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- WhatsApp pre-filled message template (reused) -->
+<script>
+window.WA_NUMBER='201501038418';
+window.WA_MSG=encodeURIComponent('السلام عليكم، وصلت ليك من خلال الـPortfolio وحابب أتكلم عن احتياج البيزنس عندي في السوشيال ميديا والتسويق.');
+window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
+</script>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo">HARKA<i></i></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#think">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#" class="nav-cta" id="navWa">
+      <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.2-.2-.4-.3-.7-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.3 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.1-8.3 8.1z"/></svg>
+      Let's Talk
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="#work"><small>01</small>Work</a>
+  <a href="#think"><small>02</small>Approach</a>
+  <a href="#services"><small>03</small>Services</a>
+  <a href="#about"><small>04</small>About</a>
+  <a href="#contact"><small>05</small>Contact</a>
+  <a href="#" class="mnav-wa" id="mnavWa"><small>→</small>Let's Talk on WhatsApp</a>
+  <div class="mnav-meta mono">HARKA® — Strategy. Content. Growth.</div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-gridbg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow2" aria-hidden="true"></div>
+
+  <div class="chip" style="top:19%;right:11%" data-depth="18"><i style="--fd:0s">STRATEGY</i></div>
+  <div class="chip" style="top:36%;right:3%" data-depth="30"><i style="--fd:1.4s">AUDIENCE</i></div>
+  <div class="chip keep" style="top:58%;right:14%" data-depth="12"><i style="--fd:.7s">CONTENT</i></div>
+  <div class="chip" style="top:16%;right:34%" data-depth="24"><i style="--fd:2.1s">GROWTH</i></div>
+  <div class="chip keep" style="top:72%;right:6%" data-depth="36"><i style="--fd:1s">CREATIVE</i></div>
+
+  <div class="wrap hero-inner ar">
+    <p class="hero-status mono">
+      <span class="pulse" aria-hidden="true"></span>
+      HARKA® — Business-First Social Media
+      <span class="sep">/</span>
+      <span class="open" data-scramble>Available for select projects</span>
+    </p>
+
+    <h1 class="hero-h1">
+      <span class="lm"><span style="--d:.45s">السوشيال ميديا</span></span>
+      <span class="lm"><span style="--d:.6s">تبدأ من البيزنس<span class="dot">.</span></span></span>
+      <span class="lm"><span style="--d:.75s" class="dim">مش من البوست<span class="dot">.</span></span></span>
+    </h1>
+
+    <div class="hero-foot">
+      <div>
+        <p class="hero-lead">أبني المحتوى وإدارة السوشيال ميديا انطلاقًا من أهداف البيزنس، الجمهور، السوق، والعرض — مش لمجرد الحفاظ على نشاط الصفحة.</p>
+        <p class="hero-sub">Strategy, content, creative direction, and social media execution — connected to a clear business objective.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#" id="heroWa">
+            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.2-.2-.4-.3-.7-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.3 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.1-8.3 8.1z"/></svg>
+            Let's Talk <span class="arr">→</span>
+          </a>
+          <a class="btn-ghost" href="#work">View My Work</a>
+        </div>
+        <p class="mono cred" data-scramble>STRATEGY / CONTENT / SOCIAL / CREATIVE</p>
+      </div>
+      <div class="hero-side" aria-hidden="true">
+        <div class="scroll-cue mono"><span>Scroll</span><span class="sc-line"></span></div>
+        <div class="hero-mini">
+          <span class="mc"></span><span class="ml"></span>
+          <span class="mc"></span><span class="ml"></span>
+          <span class="mc"></span><span class="ml"></span>
+          <span class="mc"></span><span class="ml"></span>
+          <span class="mc"></span><span class="ml"></span>
+          <span class="mc"></span>
+          <span class="mt">The system</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <div class="mq-group">
+        <span>Strategy <em>→</em></span><span>Content <em>→</em></span><span>Growth <em>→</em></span><span>Positioning <em>→</em></span><span>Audience <em>→</em></span><span>Message <em>→</em></span><span>Action <em>→</em></span><span>Systems <em>→</em></span>
+      </div>
+      <div class="mq-group">
+        <span>Strategy <em>→</em></span><span>Content <em>→</em></span><span>Growth <em>→</em></span><span>Positioning <em>→</em></span><span>Audience <em>→</em></span><span>Message <em>→</em></span><span>Action <em>→</em></span><span>Systems <em>→</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POSITIONING / CHAIN ================= -->
+<section class="sec" id="positioning" aria-label="Positioning">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>02</b> — Positioning</p>
+      <h2 class="ar-h">مش مجرد Content<span class="dot">.</span></h2>
+      <p class="sub">البيزنس في الغالب مش محتاج "بوستات أكتر". محتاج محتوى ليه معنى للبيزنس اللي وراه. السوشيال ميديا شغالة كـ Chain، وكل حلقة لازم تكون متماسكة.</p>
+    </div>
+
+    <div class="chain-scroll" id="chainScroll">
+      <div class="chain-sticky">
+        <p class="chain-read mono">Stage <b id="chainIdx">01</b> / 06 — <b id="chainName">BUSINESS</b><span class="bar"><i id="chainBar"></i></span></p>
+        <ol class="chain" id="chain">
+          <li class="cnode" data-name="Business"><small>01</small>Business</li><li class="carr" aria-hidden="true">→</li>
+          <li class="cnode" data-name="Audience"><small>02</small>Audience</li><li class="carr" aria-hidden="true">→</li>
+          <li class="cnode" data-name="Market"><small>03</small>Market</li><li class="carr" aria-hidden="true">→</li>
+          <li class="cnode" data-name="Message"><small>04</small>Message</li><li class="carr" aria-hidden="true">→</li>
+          <li class="cnode" data-name="Content"><small>05</small>Content</li><li class="carr" aria-hidden="true">→</li>
+          <li class="cnode" data-name="Action"><small>06</small>Action</li>
+        </ol>
+        <p class="chain-note reveal">لو حلقة واحدة اختفت، الـ Chain بيتكسر — وده بالضبط ليه كتير من الفيدز بيفضل مشغولة ومفيشة. أنا بشغل الـ Chain كامل، وبالترتيب.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec sec-alt" id="services" aria-label="Services">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>03</b> — Services</p>
+      <h2 class="ar-h">اللي بقدر أعمله ليك<span class="dot">.</span></h2>
+      <p class="sub">Strategy, content, and social media execution — كنظام واحد مش خدمات منفصلة.</p>
+    </div>
+
+    <div class="svc-list">
+      <div class="svc reveal">
+        <span class="svc-num">01</span>
+        <h3>Social Media Management</h3>
+        <div class="svc-right">
+          <p class="svc-desc">إدارة السوشيال ميديا كقناة تسويقية مرتبطة بهدف واضح، مش مجرد جدول نشر.</p>
+          <div class="svc-tags"><span>Channel strategy</span><span>Publishing systems</span><span>Community</span><span>Reporting</span></div>
+        </div>
+        <span class="svc-arr" aria-hidden="true">→</span>
+      </div>
+      <div class="svc reveal" style="--d:.06s">
+        <span class="svc-num">02</span>
+        <h3>Content Strategy</h3>
+        <div class="svc-right">
+          <p class="svc-desc">تحديد ما يجب أن نقوله، ولمين، وليه، وبأي Format — قبل أي تنفيذ.</p>
+          <div class="svc-tags"><span>Content pillars</span><span>Research</span><span>Messaging map</span><span>Calendar</span></div>
+        </div>
+        <span class="svc-arr" aria-hidden="true">→</span>
+      </div>
+      <div class="svc reveal" style="--d:.12s">
+        <span class="svc-num">03</span>
+        <h3>Content Creation</h3>
+        <div class="svc-right">
+          <p class="svc-desc">أفكار، Copy، Carousels، محتوى ثابت، Short-form concepts، و Calls to action.</p>
+          <div class="svc-tags"><span>Copywriting</span><span>Carousels</span><span>Statics</span><span>Short-form</span></div>
+        </div>
+        <span class="svc-arr" aria-hidden="true">→</span>
+      </div>
+      <div class="svc reveal" style="--d:.18s">
+        <span class="svc-num">04</span>
+        <h3>Marketing Strategy</h3>
+        <div class="svc-right">
+          <p class="svc-desc">ربط السوشيال ميديا بالهدف التجاري، الجمهور، العرض، والـ Positioning.</p>
+          <div class="svc-tags"><span>Positioning</span><span>Funnels</span><span>Offers</span><span>Channel mix</span></div>
+        </div>
+        <span class="svc-arr" aria-hidden="true">→</span>
+      </div>
+      <div class="svc reveal" style="--d:.24s">
+        <span class="svc-num">05</span>
+        <h3>Creative Direction</h3>
+        <div class="svc-right">
+          <p class="svc-desc">تحويل الرسائل التسويقية إلى أفكار واتجاهات بصرية واضحة وقابلة للتنفيذ.</p>
+          <div class="svc-tags"><span>Campaigns</span><span>Art direction</span><span>Brand voice</span><span>Formats</span></div>
+        </div>
+        <span class="svc-arr" aria-hidden="true">→</span>
+      </div>
+      <div class="svc reveal" style="--d:.3s">
+        <span class="svc-num">06</span>
+        <h3>Paid Media Support</h3>
+        <div class="svc-right">
+          <p class="svc-desc">دعم الجانب الإبداعي والاستراتيجي للحملات المدفوعة عند الحاجة.</p>
+          <div class="svc-tags"><span>Ad creative</span><span>Hook testing</span><span>Landing messages</span><span>Briefs</span></div>
+        </div>
+        <span class="svc-arr" aria-hidden="true">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW I THINK ================= -->
+<section class="sec" id="think" aria-label="How I think">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>04</b> — Approach</p>
+      <h2 class="ar-h">أبدأ من البيزنس<span class="dot">.</span></h2>
+      <p class="sub">قبل ما أسأل "هننشر إيه؟" — بسأل أسئلة أهم.</p>
+    </div>
+
+    <div class="q-scroll" id="qScroll">
+      <div class="q-sticky">
+        <p class="q-read mono">Question <b id="qIdx">01</b> / 07</p>
+        <div class="q-stage" id="qStage">
+          <div class="q">إيه اللي عايزين نحققه فعلًا<span class="qmark">؟</span></div>
+          <div class="q qo">مين اللي بنتكلم معاه فعلًا<span class="qmark">؟</span></div>
+          <div class="q">ليه هو يهتم بما بنقوله<span class="qmark">؟</span></div>
+          <div class="q">إيه اللي بيميز البيزنس ده عن المنافسين<span class="qmark">؟</span></div>
+          <div class="q qo">إيه اللي بيوقف العميل قبل ما يتحرك<span class="qmark">؟</span></div>
+          <div class="q">إيه الرسالة اللي ممكن تكسر الحاجز ده<span class="qmark">؟</span></div>
+          <div class="q">إيه الـ Content اللي هيوصّلها بأفضل شكل<span class="qmark">؟</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="think-out reveal">بعدها بس — وبعدها بس — بنتكلم عن البوستات. <b>الـ Content بييجي في الآخر، وعن قصد.</b></p>
+  </div>
+</section>
+
+<!-- ================= FRAMEWORK ================= -->
+<section class="sec sec-alt" id="framework" aria-label="Framework">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>05</b> — Framework</p>
+      <h2 class="ar-h">نظام واحد، 6 خطوات<span class="dot">.</span></h2>
+      <p class="sub">الـ Chain بالتفصيل. هكذا كل بوست بيكسب مكانه.</p>
+    </div>
+
+    <div class="fw" id="fw">
+      <div class="fw-line" aria-hidden="true"><i id="fwFill"></i></div>
+      <ol>
+        <li class="fw-item reveal">
+          <span class="fw-dot" aria-hidden="true"></span>
+          <span class="fw-num" aria-hidden="true">01</span>
+          <div><h3>BUSINESS</h3><p>نفهم البيزنس والهدف — العروض، نقاط القوة، التحديات، والفرص — قبل ما نلمس أي Platform.</p><span class="fw-tag">Inputs → Direction</span></div>
+        </li>
+        <li class="fw-item reveal">
+          <span class="fw-dot" aria-hidden="true"></span>
+          <span class="fw-num" aria-hidden="true">02</span>
+          <div><h3>AUDIENCE</h3><p>نفهم مين بنتكلم معاه، وإيه اللي بيأثر فعلًا على قراراته.</p><span class="fw-tag">Research → Insight</span></div>
+        </li>
+        <li class="fw-item reveal">
+          <span class="fw-dot" aria-hidden="true"></span>
+          <span class="fw-num" aria-hidden="true">03</span>
+          <div><h3>MARKET</h3><p>نرسم خريطة المنافسة والـ Category ونحدد المكان الفاضي اللي نقدر نتملكه فعلًا.</p><span class="fw-tag">Analysis → Position</span></div>
+        </li>
+        <li class="fw-item reveal">
+          <span class="fw-dot" aria-hidden="true"></span>
+          <span class="fw-num" aria-hidden="true">04</span>
+          <div><h3>MESSAGE</h3><p>نحول الـ Positioning إلى لغة واضحة تجاوب على السؤال الوحيد المهم: "ليه أنا يهمني؟"</p><span class="fw-tag">Position → Language</span></div>
+        </li>
+        <li class="fw-item reveal">
+          <span class="fw-dot" aria-hidden="true"></span>
+          <span class="fw-num" aria-hidden="true">05</span>
+          <div><h3>CONTENT</h3><p>نبني محتوى يشيل الرسالة بشكل متسق — Formats, voice, and rhythm — يقدر البيزنس يحافظ عليها فعلًا.</p><span class="fw-tag">Language → System</span></div>
+        </li>
+        <li class="fw-item reveal">
+          <span class="fw-dot" aria-hidden="true"></span>
+          <span class="fw-num" aria-hidden="true">06</span>
+          <div><h3>ACTION</h3><p>كل قطعة محتوى لازم تحرك حد تجاه نتيجة تجارية حقيقية. الاهتمام بدون اتجاه = زينة.</p><span class="fw-tag">System → Outcome</span></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELECTED THINKING (was "Work") ================= -->
+<section class="sec" id="work" aria-label="Selected thinking">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>06</b> — Selected Thinking</p>
+      <h2 class="ar-h">إزاي بفكر قبل ما أنفذ<span class="dot">.</span></h2>
+      <p class="sub">بدل من Portfolio وهمي، هنا 4 مبادئ بشتغل بيها في أي مشروع. ده اللي بيميز الطريقة.</p>
+    </div>
+    <p class="work-note reveal">كل ما هنا تفكير حقيقي وطريقة عمل. لسه في بداية الطريق، لكن التفكير واضح والـ Execution مبني عليه. لو عندك مشروع حقيقي، خلينا نتكلم عنه في قسم الـ Contact.</p>
+
+    <div class="thinking-list">
+
+      <article class="think-card reveal">
+        <span class="think-num">01</span>
+        <span class="think-label">BUSINESS FIRST</span>
+        <h3>البيزنس قبل الـ Content.</h3>
+        <p class="body">قبل ما نحدد هننشر إيه، بنحدد الأول البيزنس محتاج يحقق إيه. نبدأ بفهم:</p>
+        <ul class="think-list">
+          <li>الأهداف التجارية الحقيقية</li>
+          <li>العرض ونقاط القوة</li>
+          <li>التحديات والسياق التسويقي</li>
+        </ul>
+      </article>
+
+      <article class="think-card reveal" style="--d:.08s">
+        <span class="think-num">02</span>
+        <span class="think-label">AUDIENCE INSIGHT</span>
+        <h3>الجمهور قبل الرسالة.</h3>
+        <p class="body">المحتوى القوي مش مجرد كلام حلو. لازم نفهم مين اللي بنتكلم معاه فعلاً.</p>
+        <ul class="think-list">
+          <li>مين هو وإيه اللي يهمه؟</li>
+          <li>إيه اللي بيوقفه عن اتخاذ القرار؟</li>
+          <li>إيه اللي يخليه يتحرك فعلًا؟</li>
+        </ul>
+      </article>
+
+      <article class="think-card reveal" style="--d:.16s">
+        <span class="think-num">03</span>
+        <span class="think-label">CONTENT WITH PURPOSE</span>
+        <h3>محتوى ليه وظيفة.</h3>
+        <p class="body">مش كل بوست هدفه نفس الحاجة. في أنواع مختلفة من الـ Content لكل مرحلة من رحلة العميل.</p>
+        <ul class="think-list">
+          <li>محتوى يجذب الانتباه</li>
+          <li>محتوى يبني الثقة</li>
+          <li>محتوى يشرح القيمة ويعالج اعتراض</li>
+          <li>محتوى يحفز على الخطوة التالية</li>
+        </ul>
+      </article>
+
+      <article class="think-card reveal" style="--d:.24s">
+        <span class="think-num">04</span>
+        <span class="think-label">STRATEGY → EXECUTION</span>
+        <h3>الاستراتيجية مش PDF بيتقفل.</h3>
+        <p class="body">الاستراتيجية لازم تتحول إلى أفكار و Copy و Creative Direction و تصميم و نشر و مراجعة مستمرة. لو قعدت في ملف، مالهاش لازمة.</p>
+        <ul class="think-list">
+          <li>Concepts → Copy</li>
+          <li>Visual direction</li>
+          <li>Publishing systems</li>
+          <li>Continuous review</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIFFERENTIATION ================= -->
+<section class="sec sec-alt" id="difference" aria-label="The difference">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>07</b> — Difference</p>
+      <h2 class="ar-h">مش هدفي إن الصفحة<br>تنشر أكتر<span class="dot">.</span></h2>
+    </div>
+
+    <div class="diff-panels">
+      <div class="panel old reveal ar">
+        <span class="tag">The default mode</span>
+        <p>"لازم ننزل بوست النهارده."</p>
+        <span class="mono" style="color:var(--tx3)">Output بدون نية. النشاط هو الهدف.</span>
+      </div>
+      <div class="diff-arrow reveal" style="--d:.3s" aria-hidden="true"><span class="da-line"></span>→</div>
+      <div class="panel new reveal ar" style="--d:.45s">
+        <span class="tag">The intentional mode</span>
+        <p>"إيه اللي ممكن ننشره النهارده ويحرّك البيزنس خطوة لقدام؟"</p>
+        <span class="mono" style="color:var(--tx2)">كل بوست ليه وظيفة. وكل وظيفة مرتبطة بالبيزنس.</span>
+      </div>
+    </div>
+    <p class="diff-strip reveal">Same feed. <b>Different reason to post.</b></p>
+
+    <p class="diff-para reveal">في فرق كبير بين إنك تكون "نشيط" على السوشيال ميديا، وإنك تستخدمها بقصد. الفرق ده نظام. والنظام بيشتغل بس لما الـ 4 مجالات دول يتكلموا مع بعض فعلاً.</p>
+
+    <div class="venn reveal" aria-label="Overlap of four disciplines">
+      <div class="v-circ v1" style="--vd:0s"><span>Business thinking</span></div>
+      <div class="v-circ v2" style="--vd:2s"><span>Marketing strategy</span></div>
+      <div class="v-circ v3" style="--vd:4s"><span>Content</span></div>
+      <div class="v-circ v4" style="--vd:6s"><span>Creative execution</span></div>
+      <div class="v-core"><b>HARKA</b><small>The overlap is the job</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW WE WORK (Client Journey) ================= -->
+<section class="sec" id="journey" aria-label="How we work">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>08</b> — How We Work</p>
+      <h2 class="ar-h">إزاي بنشتغل مع بعض<span class="dot">.</span></h2>
+      <p class="sub">عملية واضحة ومرتبة. من أول محادثة لحد التحسين المستمر. لا مفاجآت، لا تعقيد بلا لازمة.</p>
+    </div>
+
+    <div class="journey" id="journeyGrid">
+      <div class="journey-item">
+        <span class="j-dot"></span>
+        <span class="j-num">01</span>
+        <h3>Understand</h3>
+        <p>نفهم البيزنس، الهدف، الجمهور، العرض، والسوق.</p>
+      </div>
+      <div class="journey-item">
+        <span class="j-dot"></span>
+        <span class="j-num">02</span>
+        <h3>Define</h3>
+        <p>نحدد الأولويات، الرسائل، الـ Positioning، واتجاه الـ Content.</p>
+      </div>
+      <div class="journey-item">
+        <span class="j-dot"></span>
+        <span class="j-num">03</span>
+        <h3>Build</h3>
+        <p>نحوّل الاتجاه إلى Content, Copy, Creative &amp; Social Execution.</p>
+      </div>
+      <div class="journey-item">
+        <span class="j-dot"></span>
+        <span class="j-num">04</span>
+        <h3>Review</h3>
+        <p>نراجع ما تم تنفيذه ونحدد ما يحتاج تحسين.</p>
+      </div>
+      <div class="journey-item">
+        <span class="j-dot"></span>
+        <span class="j-num">05</span>
+        <h3>Improve</h3>
+        <p>نستخدم ما تعلمناه لتحسين الدورة التالية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT I BRING (Trust Section) ================= -->
+<section class="sec sec-alt" id="bring" aria-label="What I bring">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>09</b> — What I Bring</p>
+      <h2 class="ar-h">اللي باجيبه على الترابيزة<span class="dot">.</span></h2>
+      <p class="sub">أربع زوايا بتكمل بعض، مش مهارات منفصلة.</p>
+    </div>
+
+    <div class="bring-grid">
+      <div class="bring reveal">
+        <span class="b-icon">→ 01</span>
+        <h3>BUSINESS THINKING</h3>
+        <p>بفكر في الهدف التجاري قبل شكل الـ Content. لو البيزنس مش واضح، مفيش محتوى هينقذه.</p>
+      </div>
+      <div class="bring reveal" style="--d:.06s">
+        <span class="b-icon">→ 02</span>
+        <h3>STRATEGIC CONTENT</h3>
+        <p>ببني الـ Content على الجمهور، الرسالة، والـ Positioning — مش على الـ Trend اللي شغال النهارده.</p>
+      </div>
+      <div class="bring reveal" style="--d:.12s">
+        <span class="b-icon">→ 03</span>
+        <h3>CREATIVE EXECUTION</h3>
+        <p>بقدر أحول الفكرة إلى Copy، Concepts، Visuals، ومحتوى قابل للتنفيذ فعلاً من غير ما يضيع المعنى.</p>
+      </div>
+      <div class="bring reveal" style="--d:.18s">
+        <span class="b-icon">→ 04</span>
+        <h3>ONE CONNECTED APPROACH</h3>
+        <p>Strategy, Content, Social, and Creative — كلهم في شخص واحد، مش بين اتنين أو تلاتة بيتناقضوا.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAINING & CERTIFICATIONS ================= -->
+<section class="sec" id="certs" aria-label="Training and certifications">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>10</b> — Training &amp; Certifications</p>
+      <h2 class="ar-h">تدريب متخصص<span class="dot">.</span></h2>
+      <div class="cert-head">
+        <p>تدريب وشهادات متخصصة في التسويق الرقمي، السوشيال ميديا، صناعة المحتوى، والـ Copywriting. الشهادات هنا مش بديل عن الشغل — هي دليل على إن التعلم مبني على أساس، ومش مجرد اجتهاد عشوائي.</p>
+      </div>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert reveal">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">Digital Marketing Strategy</span>
+        <a class="cert-view" href="#" aria-label="View Digital Marketing Strategy certificate">View Certificate <span>→</span></a>
+      </div>
+      <div class="cert reveal" style="--d:.04s">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">Social Media Strategies</span>
+        <a class="cert-view" href="#" aria-label="View Social Media Strategies certificate">View Certificate <span>→</span></a>
+      </div>
+      <div class="cert reveal" style="--d:.08s">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">Content Marketing</span>
+        <a class="cert-view" href="#" aria-label="View Content Marketing certificate">View Certificate <span>→</span></a>
+      </div>
+      <div class="cert reveal" style="--d:.12s">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">Copywriting</span>
+        <a class="cert-view" href="#" aria-label="View Copywriting certificate">View Certificate <span>→</span></a>
+      </div>
+      <div class="cert reveal" style="--d:.16s">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">AI for Content Marketing</span>
+        <a class="cert-view" href="#" aria-label="View AI for Content Marketing certificate">View Certificate <span>→</span></a>
+      </div>
+      <div class="cert reveal" style="--d:.2s">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">E-Marketing</span>
+        <a class="cert-view" href="#" aria-label="View E-Marketing certificate">View Certificate <span>→</span></a>
+      </div>
+      <div class="cert reveal" style="--d:.24s">
+        <span class="cert-provider">EYouth</span>
+        <span class="cert-name">Art of Copywriting</span>
+        <a class="cert-view" href="#" aria-label="View Art of Copywriting certificate">View Certificate <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec sec-alt" id="about" aria-label="About">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>11</b> — About</p>
+      <h2 class="ar-h">شوية عنّي<span class="dot">.</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal ar">
+        <p>أنا بفكر في السوشيال ميديا كجزء من البيزنس، <b>مش كجزء منفصل عنه.</b></p>
+        <p>بشتغل عند تقاطع الـ Marketing, Social Media, Content, والـ Creative Execution. اهتمامي الأساسي هو فهم البيزنس، والجمهور، والسوق، ثم تحويل الفهم ده إلى رسائل ومحتوى قابل للتنفيذ.</p>
+        <p>HARKA ممارسة مستقلة ومركّزة — عقل واحد على الـ Chain كامل، عشان مفيش حاجة تضيع بين "شخص الـ Strategy" و "شخص الـ Posting".</p>
+        <ul class="approach">
+          <li class="reveal"><i>01</i>أبدأ من البيزنس.</li>
+          <li class="reveal" style="--d:.08s"><i>02</i>أفهم الجمهور.</li>
+          <li class="reveal" style="--d:.16s"><i>03</i>أبني الرسالة.</li>
+          <li class="reveal" style="--d:.24s"><i>04</i>أعمل الـ Content.</li>
+          <li class="reveal" style="--d:.32s"><i>05</i>أتعلم من اللي حصل.</li>
+        </ul>
+      </div>
+
+      <aside class="notes reveal" style="--d:.15s">
+        <span class="stamp">HARKA® — No fluff</span>
+        <div class="nrow"><span>Focus</span><b>سوشيال ميديا و Content بمنهج Business-First</b></div>
+        <div class="nrow"><span>Mode</span><b>ممارسة مستقلة — Strategist واحد، ولا Handoffs</b></div>
+        <div class="nrow"><span>Works with</span><b>مؤسسين وفرق صغيرة عندهم حاجة حقيقية يقولوها</b></div>
+        <div class="nrow"><span>Non-negotiable</span><b>لا Vanity metrics. لا Content بدون نية.</b></div>
+        <div class="principles">
+          <h4>مبادئ الشغل</h4>
+          <ul>
+            <li><i>a.</i>بفكر في Systems، مش Posts.</li>
+            <li><i>b.</i>باحترم انتباه الجمهور.</li>
+            <li><i>c.</i>الوضوح أهم من الـ Cleverness.</li>
+            <li><i>d.</i>أنفذ، قيس، حسّن. كرر.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <p class="about-quote reveal">لو الـ Strategy مش قادرة تواجه البيزنس الحقيقي، <b>كانت من الأول مش Strategy.</b></p>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="sec" id="capabilities" aria-label="Capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>12</b> — Capabilities</p>
+      <h2 class="ar-h">كل اللي النظام محتاجه<span class="dot">.</span></h2>
+    </div>
+
+    <div class="caps-count reveal">
+      <b><span data-count="12">0</span></b>
+      <span>Capability, in one connected practice — toolkit, not résumé</span>
+    </div>
+
+    <ul class="caps-list">
+      <li class="reveal"><i>01</i>Social Media Strategy<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.04s"><i>02</i>Social Media Management<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.08s"><i>03</i>Content Strategy<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.12s"><i>04</i>Copywriting<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.16s"><i>05</i>Content Planning<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.2s"><i>06</i>Creative Direction<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.24s"><i>07</i>Visual Content<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.28s"><i>08</i>Marketing Analysis<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.32s"><i>09</i>Audience Research<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.36s"><i>10</i>Competitor Analysis<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.4s"><i>11</i>Campaign Creative<span class="ca">→</span></li>
+      <li class="reveal" style="--d:.44s"><i>12</i>Paid Media Support<span class="ca">→</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BELIEF ================= -->
+<section class="sec belief" id="belief" aria-label="Belief">
+  <div class="wrap ar">
+    <p class="slabel reveal"><b>13</b> — Belief</p>
+    <p class="belief-line" id="beliefLine">السوشيال ميديا مش المفروض تكون موجودة عشان كل البيزنس عنده صفحة سوشيال ميديا. المفروض تكون موجودة عشان بتؤدي شغل فعلي للبيزنس.</p>
+
+    <div class="imp-list" style="direction:ltr">
+      <div class="imp reveal"><i>01</i><b>Get Attention.</b></div>
+      <div class="imp reveal" style="--d:.06s"><i>02</i><b>Build Trust.</b></div>
+      <div class="imp reveal" style="--d:.12s"><i>03</i><b>Communicate Value.</b></div>
+      <div class="imp reveal" style="--d:.18s"><i>04</i><b>Create Demand.</b></div>
+      <div class="imp reveal" style="--d:.24s"><i>05</i><b>Drive Action.</b></div>
+    </div>
+    <p class="belief-foot reveal">That's the standard. Everything else is decoration.</p>
+  </div>
+</section>
+
+<!-- ================= WHAT HAPPENS NEXT (Micro-funnel) ================= -->
+<section class="sec sec-alt" id="next" aria-label="What happens next">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>14</b> — What Happens Next</p>
+      <h2 class="ar-h">إيه اللي هيحصل لو تواصلت<span class="dot">.</span></h2>
+      <p class="sub">3 خطوات بسيطة. لا ضغط، لا التزام مسبق. مجرد محادثة واضحة نشوف بيها إذا كان التعاون يناسب الطرفين.</p>
+    </div>
+
+    <div class="wn-wrap">
+      <div class="wn-item reveal ar">
+        <span class="wn-num">01</span>
+        <h3>YOU TELL ME ABOUT THE BUSINESS</h3>
+        <p>نبذة سريعة عن البيزنس، الوضع الحالي، والهدف اللي عايز توصله. تقدر تبعتها على WhatsApp مباشرة.</p>
+      </div>
+      <div class="wn-arrow reveal" aria-hidden="true">→</div>
+      <div class="wn-item reveal ar" style="--d:.1s">
+        <span class="wn-num">02</span>
+        <h3>WE HAVE A CONVERSATION</h3>
+        <p>نتكلم عن التحديات والفرص، ونحدد مع بعض إذا كان التعاون مناسب للطرفين فعلاً. لو مش مناسب، هقولك بصراحة.</p>
+      </div>
+      <div class="wn-arrow reveal" aria-hidden="true">→</div>
+      <div class="wn-item reveal ar" style="--d:.2s">
+        <span class="wn-num">03</span>
+        <h3>WE DEFINE THE NEXT STEP</h3>
+        <p>لو في Match، نحدد نطاق الشغل وطريقة العمل والخطوة التالية بوضوح قبل ما نبدأ أي حاجة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="contact" aria-label="Contact">
+  <div class="cta-gridbg" aria-hidden="true"></div>
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="wrap ar">
+    <div class="cta-in">
+      <p class="slabel reveal"><b>15</b> — Contact</p>
+      <h2 class="ar-h reveal" style="--d:.1s">خلينا نتكلم عن البيزنس<span class="dot">.</span></h2>
+      <p class="lead reveal" style="--d:.2s">لو محتاج حد يتعامل مع السوشيال ميديا من زاوية التسويق والبيزنس، مش مجرد تنفيذ المحتوى، ابعتلي تفاصيل مشروعك ونشوف إزاي نقدر نبدأ.</p>
+      <p class="sub reveal" style="--d:.28s">قولي عن البيزنس بتاعك، فين أنت النهارده، وإيه اللي عايز تحققه. المحادثة على WhatsApp، وسريعة.</p>
+      <div class="cta-buttons reveal" style="--d:.36s">
+        <a class="btn" href="#" id="ctaWa">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.2-.2-.4-.3-.7-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.3 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.1-8.3 8.1z"/></svg>
+          Let's Talk <span class="arr">→</span>
+        </a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/ebrahim-faid/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="contact-chips reveal" style="--d:.44s">
+        <a class="cchip wa-primary" href="#" id="chipWa">
+          <span>WhatsApp · Primary</span>
+          <b>Message on WhatsApp</b>
+        </a>
+        <a class="cchip" href="https://www.linkedin.com/in/ebrahim-faid/" target="_blank" rel="noopener">
+          <span>LinkedIn</span>
+          <b>Connect on LinkedIn</b>
+        </a>
+        <a class="cchip" href="mailto:ebrahimfaid703@gmail.com">
+          <span>Email</span>
+          <b>Send an Email</b>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="cta-marquee" aria-hidden="true">
+    <div class="cta-mq">
+      <span>Let's Talk <em>—</em> Strategy <em>—</em> Content <em>—</em> Growth <em>—</em> </span>
+      <span>Let's Talk <em>—</em> Strategy <em>—</em> Content <em>—</em> Growth <em>—</em> </span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo">HARKA<i></i></a>
+        <p>Business-First Social Media &amp; Marketing.<b>Strategy. Content. Growth.</b></p>
+        <div class="foot-social">
+          <a href="https://wa.me/201501038418" target="_blank" rel="noopener" class="wa">WhatsApp</a>
+          <a href="https://www.linkedin.com/in/ebrahim-faid/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:ebrahimfaid703@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Navigate</h5>
+        <a href="#work">Work</a>
+        <a href="#think">Approach</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>The Chain</h5>
+        <a href="#positioning">Business → Audience</a>
+        <a href="#framework">Market → Message</a>
+        <a href="#belief">Content → Action</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HARKA — All rights reserved</span>
+      <span>Designed as a system. Built to convert.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const $ = s=>document.querySelector(s);
+const $$ = s=>Array.from(document.querySelectorAll(s));
+
+/* ---------- WhatsApp wiring ---------- */
+const waURL = window.WA_URL;
+function wireWA(){
+  $$('#navWa, #heroWa, #ctaWa, #chipWa, #mnavWa').forEach(a=>{
+    if(!a) return;
+    a.setAttribute('href', waURL);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+}
+wireWA();
+
+/* ---------- load-in ---------- */
+window.addEventListener('load',()=>{
+  document.body.classList.add('loaded');
+  $$('.hero-h1 .lm > span').forEach(s=>s.style.transform='none');
+});
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
+
+/* ---------- nav ---------- */
+const nav = $('#nav');
+const burger = $('#burger');
+burger.addEventListener('click',()=>{
+  const open = document.body.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded',open);
+});
+$$('.mnav a:not(.mnav-wa)').forEach(a=>a.addEventListener('click',()=>{
+  document.body.classList.remove('menu-open');
+  burger.setAttribute('aria-expanded','false');
+}));
+$('#mnavWa')?.addEventListener('click',()=>{
+  document.body.classList.remove('menu-open');
+  burger.setAttribute('aria-expanded','false');
+});
+
+/* ---------- reveal observer ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      if(e.target.hasAttribute('data-scramble')) scramble(e.target);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.reveal, .sec-head, .diff-arrow, .imp, [data-scramble], .belief-line, .fw-item').forEach(el=>io.observe(el));
+
+/* ---------- journey observer ---------- */
+const journeyGrid = $('#journeyGrid');
+if(journeyGrid){
+  const items = $$('.journey-item');
+  const jio = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        journeyGrid.classList.add('in');
+        items.forEach((it,i)=>{
+          setTimeout(()=>it.classList.add('on'), i*200);
+        });
+        jio.unobserve(journeyGrid);
+      }
+    });
+  },{threshold:.3});
+  jio.observe(journeyGrid);
+}
+
+/* ---------- scramble decode ---------- */
+function scramble(el){
+  if(RM || el.dataset.done) return;
+  el.dataset.done = '1';
+  const text = el.textContent;
+  const pool = 'ABCDEFGHKMNPRSTX#/<>*';
+  let frame = 0;
+  const total = text.length;
+  const tick = ()=>{
+    frame++;
+    const done = Math.floor(frame*1.4);
+    let out = '';
+    for(let i=0;i<total;i++){
+      const ch = text[i];
+      if(ch===' '||ch==='/'){ out+=ch; continue; }
+      out += i<done ? ch : pool[Math.floor(Math.random()*pool.length)];
+    }
+    el.textContent = out;
+    if(done < total) setTimeout(tick,26);
+    else el.textContent = text;
+  };
+  tick();
+}
+
+/* ---------- counters ---------- */
+const cio = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.count, dur = 900, t0 = performance.now();
+    const step = t=>{
+      const p = clamp((t-t0)/dur,0,1);
+      el.textContent = String(Math.round(target*(1-Math.pow(1-p,3)))).padStart(2,'0');
+      if(p<1) requestAnimationFrame(step);
+    };
+    if(RM){ el.textContent = String(target).padStart(2,'0'); } else requestAnimationFrame(step);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- belief word split ---------- */
+const bl = $('#beliefLine');
+if(bl){
+  const text = bl.textContent.trim();
+  // split by spaces but keep Arabic word groupings
+  const words = text.split(/\s+/);
+  const last = words.length-1;
+  bl.innerHTML = words.map((w,i)=>{
+    const cls = i>=last-1 ? ' class="hl"' : '';
+    return `<span class="w"><span${cls} style="transition-delay:${i*32}ms">${w}</span></span>`;
+  }).join(' ');
+}
+
+/* ---------- hero parallax ---------- */
+const chips = $$('.chip');
+if(!RM && window.matchMedia('(pointer:fine)').matches && chips.length){
+  let tx=0,ty=0,cx=0,cy=0,raf=null;
+  const hero = $('.hero');
+  hero.addEventListener('mousemove',e=>{
+    const r = hero.getBoundingClientRect();
+    tx = (e.clientX-r.left)/r.width-.5;
+    ty = (e.clientY-r.top)/r.height-.5;
+    if(!raf) raf = requestAnimationFrame(apply);
+  });
+  function apply(){
+    cx += (tx-cx)*.08; cy += (ty-cy)*.08;
+    chips.forEach(c=>{
+      const d = +c.dataset.depth||16;
+      c.style.transform = `translate3d(${(-cx*d).toFixed(2)}px,${(-cy*d).toFixed(2)}px,0)`;
+    });
+    raf = (Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001) ? requestAnimationFrame(apply) : null;
+  }
+}
+
+/* ---------- scroll-driven sections ---------- */
+const progressBar = $('#progressBar');
+const chainScroll = $('#chainScroll'), chainNodes = $$('#chain .cnode'), chainArrs = $$('#chain .carr');
+const chainIdx = $('#chainIdx'), chainName = $('#chainName'), chainBar = $('#chainBar');
+const qScroll = $('#qScroll'), qs = $$('#qStage .q'), qIdx = $('#qIdx');
+const fw = $('#fw'), fwFill = $('#fwFill'), fwItems = $$('.fw-item');
+const vh = ()=>window.innerHeight;
+
+function segProgress(el){
+  const r = el.getBoundingClientRect();
+  const total = el.offsetHeight - vh();
+  return clamp(-r.top/Math.max(total,1),0,1);
+}
+
+function update(){
+  const y = window.scrollY || document.documentElement.scrollTop;
+  const docH = document.documentElement.scrollHeight - vh();
+  progressBar.style.transform = `scaleX(${docH>0?y/docH:0})`;
+  nav.classList.toggle('scrolled', y>30);
+
+  /* chain */
+  if(chainScroll){
+    const p = segProgress(chainScroll);
+    const idx = Math.min(5, Math.floor(p*6));
+    chainNodes.forEach((n,i)=>{
+      n.classList.toggle('current', i===idx);
+      n.classList.toggle('passed', i<idx);
+    });
+    chainArrs.forEach((a,i)=>a.classList.toggle('passed', i<idx));
+    chainIdx.textContent = String(idx+1).padStart(2,'0');
+    chainName.textContent = chainNodes[idx].dataset.name;
+    chainBar.style.transform = `scaleX(${p})`;
+  }
+
+  /* questions */
+  if(qScroll && !RM){
+    const p = segProgress(qScroll);
+    const pos = p*(qs.length-1);
+    qs.forEach((q,i)=>{
+      const d = i-pos;
+      const op = clamp(1-Math.abs(d)*1.15,0,1);
+      q.style.opacity = op;
+      q.style.transform = `translateY(${clamp(d*70,-90,90)}px) scale(${1-Math.min(Math.abs(d)*.05,.18)})`;
+      q.style.zIndex = 10-Math.round(Math.abs(d)*2);
+    });
+    qIdx.textContent = String(clamp(Math.round(pos)+1,1,7)).padStart(2,'0');
+  }
+
+  /* framework */
+  if(fw){
+    const r = fw.getBoundingClientRect();
+    const p = clamp((vh()*.62 - r.top)/Math.max(r.height,1),0,1);
+    fwFill.style.transform = `scaleY(${p})`;
+    fwItems.forEach(it=>{
+      const ir = it.getBoundingClientRect();
+      it.classList.toggle('on', ir.top < vh()*.62);
+    });
+  }
+}
+let ticking=false;
+function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(()=>{update();ticking=false;}); } }
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+update();
+})();
+</script>
+</body>
+</html>
