@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HARKA — Business-First Social Media & Marketing</title>
-<meta name="description" content="حركة تساعد البيزنس على بناء Social Media و Content بمنهج يبدأ من أهداف البيزنس، الجمهور، السوق، والرسالة.">
+<title>Ebrahim Faid — Social Media & Digital Marketing Specialist</title>
+<meta name="description" content="Ebrahim Faid — social media and digital marketing specialist. Social media strategy, social media management, content and Meta Ads, built from the business goal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -504,6 +504,121 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:clamp(50px
   .q-sticky,.chain-sticky{position:static;min-height:0;padding:40px 20px}
   .grain{animation:none}
 }
+
+/* work projects */
+.proj-grid{margin-top:clamp(30px,5vh,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px)}
+.proj-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .5s}
+.proj-card:hover{transform:translateY(-6px);border-color:rgba(199,243,107,.4)}
+.proj-shots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--line)}
+.proj-shots img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.proj-ph{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at top right,rgba(199,243,107,.1),transparent 60%),#101010;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3)}
+.proj-body{padding:clamp(22px,2.6vw,32px);direction:ltr;text-align:left}
+.proj-body .think-label{display:block;margin-bottom:10px}
+.proj-body h3{font-family:var(--disp);font-weight:900;font-size:1.35rem;line-height:1.15;text-transform:none;margin-bottom:12px}
+.proj-body p{color:var(--tx2);font-size:.95rem;line-height:1.7}
+.proj-role{margin-top:14px;font-size:.88rem;color:var(--tx)}
+.proj-role b{color:var(--lime);font-weight:600}
+@media(max-width:1000px){.proj-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.proj-grid{grid-template-columns:1fr}}
+
+/* hero cleanup */
+.chip{right:auto!important}
+.logo{white-space:nowrap}
+.hero-h1{font-size:112.0px!important;line-height:1.3!important;max-width:72%!important;margin-left:auto!important}
+.hero-h1 .line,.hero-h1 .lm{display:block}
+.hero-h1 .lm>span{white-space:nowrap}
+.hero-h1 .dim{opacity:.55!important}
+@media(max-width:900px){.chip,.chip.keep{display:none!important}
+ .hero-h1{font-size:55.6px!important;line-height:1.32!important;max-width:100%!important;margin-left:0!important}}
+@media(max-width:620px){.nav-cta{display:none!important}.logo{font-size:17px!important;letter-spacing:.1em!important}
+ .hero-status{font-size:10px!important;gap:10px!important}.hero-status .sep,.hero-status .open{display:none!important}}
+
+/* numbers strip */
+.nums{padding:clamp(36px,6vh,64px) 0;border-bottom:1px solid var(--line);background:var(--bg)}
+.nums-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.num-cell{display:flex;flex-direction:column;gap:10px;padding-inline-start:18px;border-inline-start:1px solid var(--line2)}
+.num-v{font-family:var(--disp);font-weight:900;font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.num-ph{color:var(--tx3)}
+.num-l{font-size:13px;color:var(--tx2);font-weight:500;line-height:1.6}
+.num-note{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);border:1px solid var(--line2);border-radius:4px;padding:3px 7px;align-self:flex-start}
+@media(max-width:620px){.nums-grid{grid-template-columns:1fr;gap:20px}.num-v{font-size:1.9rem}}
+
+/* social media marketing sub-list */
+.svc-sub{list-style:none;margin:16px 0 2px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 20px;direction:rtl;text-align:right}
+.svc-sub li{position:relative;padding-inline-start:15px;font-size:13px;color:var(--tx2);font-weight:500;line-height:1.5}
+.svc-sub li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:5px;height:5px;background:var(--lime);border-radius:1px}
+@media(max-width:620px){.svc-sub{grid-template-columns:1fr}}
+
+/* services as cards */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,26px);margin-top:clamp(26px,4vh,44px);align-items:stretch}
+.svc-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,34px);background:var(--panel);border:1px solid var(--line);border-radius:12px;direction:rtl;text-align:right;overflow:hidden;
+ opacity:0;transform:translateY(26px);
+ transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s),border-color .5s,background .5s}
+.svc-card.in{opacity:1;transform:none}
+.svc-card:hover{border-color:rgba(199,243,107,.4);background:var(--bg3)}
+.svc-card::before{content:"";position:absolute;inset-inline-start:0;top:0;height:3px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.svc-card:hover::before{transform:scaleX(1)}
+.sc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.svc-card .svc-num{padding-top:0}
+.svc-card .svc-arr{font-size:18px;color:var(--tx3);padding-top:0;transition:transform .5s var(--ease),color .4s}
+.svc-card:hover .svc-arr{transform:translateX(-8px);color:var(--lime)}
+.svc-card h3{font-family:var(--disp);font-weight:900;font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.2;margin:0;letter-spacing:-.01em}
+.svc-card .svc-desc{font-size:.95rem;line-height:1.75;color:var(--tx2);margin:0;max-width:none}
+.svc-card .svc-sub{margin:2px 0 0}
+.svc-card .svc-tags{margin-top:auto;direction:ltr;justify-content:flex-end}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.svc-card{padding:22px 20px}.svc-card h3{font-size:1.2rem}}
+
+.cap-tags{margin-top:clamp(34px,5vh,54px)}
+.cap-tags .svc-tags{margin-top:12px}
+.next-steps{list-style:none;margin:clamp(26px,4vh,40px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);direction:rtl;text-align:right}
+.next-steps li{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.next-steps i{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--lime)}
+.next-steps b{font-size:.95rem;line-height:1.4}
+.next-steps span{font-size:.85rem;color:var(--tx2);line-height:1.7}
+@media(max-width:760px){.next-steps{grid-template-columns:1fr}}
+
+/* add-on service */
+.svc-addon{margin-top:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(20px,2.4vw,30px);border:1px dashed var(--line2);border-radius:12px;background:transparent;direction:rtl;text-align:right}
+.addon-tag{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(199,243,107,.35);border-radius:999px;padding:5px 12px}
+.addon-tag i{font-style:normal;color:var(--tx3)}
+.svc-addon h3{font-family:var(--disp);font-weight:900;font-size:clamp(1.05rem,1.6vw,1.3rem);margin:14px 0 8px;letter-spacing:-.01em;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;justify-content:flex-start}
+.svc-addon h3 span{font-family:var(--body);font-weight:700;font-size:.9rem;color:var(--tx2);text-transform:none;letter-spacing:0}
+.svc-addon p{font-size:.9rem;line-height:1.75;color:var(--tx2);margin:0}
+.addon-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;direction:ltr}
+.addon-ph{aspect-ratio:1/1;border:1px dashed var(--line2);border-radius:8px;display:grid;place-items:center;background:radial-gradient(ellipse at top right,rgba(199,243,107,.06),transparent 60%),#101010}
+.addon-ph span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3)}
+@media(max-width:900px){.svc-addon{grid-template-columns:1fr}}
+
+/* results */
+.res-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.res-cell{padding:clamp(24px,4vw,48px) clamp(12px,2vw,28px);display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line2);direction:ltr}
+.res-cell:first-child{border-left:0}
+.res-v{font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,7vw,6rem);line-height:1;letter-spacing:-.03em;color:var(--tx)}
+.res-v em{font-style:normal;color:var(--lime)}
+.res-l{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.res-d{font-family:var(--mono);font-size:13px;color:var(--lime)}
+.res-note{margin:14px 0 0;font-size:11px;color:var(--tx3);direction:rtl;text-align:right}
+.res-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px);direction:ltr}
+.res-post{border:1px solid var(--line2);border-radius:12px;padding:clamp(20px,2.6vw,32px);background:#101010}
+.rp-top{font-size:10px;letter-spacing:.16em;color:var(--lime)}
+.rp-big{font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;margin:12px 0 18px;letter-spacing:-.02em}
+.rp-big small{font-family:var(--mono);font-size:.28em;font-weight:500;color:var(--tx2);letter-spacing:.1em;text-transform:uppercase}
+.res-post ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.res-post li{font-size:.82rem;color:var(--tx2)}
+.res-post li b{display:block;font-size:1.15rem;color:var(--tx);font-weight:800}
+.res-proof{margin-top:clamp(32px,5vw,56px)}
+.rp-cap{font-size:11px;color:var(--tx3);margin:0 0 14px;direction:rtl;text-align:right}
+.rp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rp-shot{padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;display:block}
+.rp-shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left;display:block;transition:transform .4s}
+.rp-shot:hover img{transform:scale(1.03)}
+.res-src{margin:clamp(20px,3vw,32px) 0 0;font-size:.85rem;color:var(--tx3);direction:rtl;text-align:right}
+.rp-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:24px}
+.rp-modal[hidden]{display:none}
+.rp-modal img{max-width:min(1000px,94vw);max-height:88vh;border-radius:8px;background:#fff}
+.rp-x{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+@media(max-width:800px){.res-big{grid-template-columns:1fr}.res-cell{border-left:0;border-top:1px solid var(--line2)}.res-cell:first-child{border-top:0}.res-posts{grid-template-columns:1fr}.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -521,11 +636,12 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a href="#top" class="logo">HARKA<i></i></a>
+    <a href="#top" class="logo">EBRAHIM FAID<i></i></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work">Work</a>
-      <a href="#think">Approach</a>
       <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#think">Approach</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -539,12 +655,13 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
 
 <nav class="mnav" id="mnav" aria-label="Mobile">
   <a href="#work"><small>01</small>Work</a>
-  <a href="#think"><small>02</small>Approach</a>
-  <a href="#services"><small>03</small>Services</a>
-  <a href="#about"><small>04</small>About</a>
-  <a href="#contact"><small>05</small>Contact</a>
+  <a href="#services"><small>02</small>Services</a>
+  <a href="#results"><small>03</small>Results</a>
+  <a href="#think"><small>04</small>Approach</a>
+  <a href="#about"><small>05</small>About</a>
+  <a href="#contact"><small>06</small>Contact</a>
   <a href="#" class="mnav-wa" id="mnavWa"><small>→</small>Let's Talk on WhatsApp</a>
-  <div class="mnav-meta mono">HARKA® — Strategy. Content. Growth.</div>
+  <div class="mnav-meta mono">Ebrahim Faid — Social Media Strategy</div>
 </nav>
 
 <main id="top">
@@ -555,38 +672,38 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-glow2" aria-hidden="true"></div>
 
-  <div class="chip" style="top:19%;right:11%" data-depth="18"><i style="--fd:0s">STRATEGY</i></div>
-  <div class="chip" style="top:36%;right:3%" data-depth="30"><i style="--fd:1.4s">AUDIENCE</i></div>
-  <div class="chip keep" style="top:58%;right:14%" data-depth="12"><i style="--fd:.7s">CONTENT</i></div>
-  <div class="chip" style="top:16%;right:34%" data-depth="24"><i style="--fd:2.1s">GROWTH</i></div>
-  <div class="chip keep" style="top:72%;right:6%" data-depth="36"><i style="--fd:1s">CREATIVE</i></div>
+  <div class="chip" style="top:25%;left:3%" data-depth="18"><i style="--fd:0s">STRATEGY</i></div>
+  <div class="chip" style="top:32%;left:15%" data-depth="30"><i style="--fd:1.4s">AUDIENCE</i></div>
+  <div class="chip keep" style="top:39%;left:6%" data-depth="12"><i style="--fd:.7s">CONTENT</i></div>
+  <div class="chip" style="top:46%;left:17%" data-depth="24"><i style="--fd:2.1s">GROWTH</i></div>
+  <div class="chip keep" style="top:53%;left:8%" data-depth="36"><i style="--fd:1s">ADS</i></div>
 
   <div class="wrap hero-inner ar">
     <p class="hero-status mono">
       <span class="pulse" aria-hidden="true"></span>
-      HARKA® — Business-First Social Media
+      Ebrahim Faid — Social Media Strategy
       <span class="sep">/</span>
-      <span class="open" data-scramble>Available for select projects</span>
+      <span class="open" data-scramble>Monthly &amp; project work · flexible pricing</span>
     </p>
 
     <h1 class="hero-h1">
-      <span class="lm"><span style="--d:.45s">السوشيال ميديا</span></span>
-      <span class="lm"><span style="--d:.6s">تبدأ من البيزنس<span class="dot">.</span></span></span>
-      <span class="lm"><span style="--d:.75s" class="dim">مش من البوست<span class="dot">.</span></span></span>
+      <span class="lm"><span style="--d:.45s">محتوى بيبيع،</span></span>
+      <span class="lm"><span style="--d:.6s">مش بوستات</span></span>
+      <span class="lm"><span style="--d:.75s" class="dim">بتتفرج عليها<span class="dot">.</span></span></span>
     </h1>
 
     <div class="hero-foot">
       <div>
-        <p class="hero-lead">أبني المحتوى وإدارة السوشيال ميديا انطلاقًا من أهداف البيزنس، الجمهور، السوق، والعرض — مش لمجرد الحفاظ على نشاط الصفحة.</p>
-        <p class="hero-sub">Strategy, content, creative direction, and social media execution — connected to a clear business objective.</p>
+        <p class="hero-lead">بدير حسابات السوشيال ميديا للبيزنس، وببني الاستراتيجية والمحتوى من الخطة الشهرية لحد النشر والتقرير. كل بوست ليه هدف واضح قبل ما يتنشر.</p>
+        <p class="hero-sub">Social media management and strategy, built around what your business needs to sell.</p>
         <div class="hero-ctas">
           <a class="btn" href="#" id="heroWa">
             <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.2-.2-.4-.3-.7-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.3 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.1-8.3 8.1z"/></svg>
-            Let's Talk <span class="arr">→</span>
-          </a>
-          <a class="btn-ghost" href="#work">View My Work</a>
+          كلمني على واتساب <span class="arr">→</span>
+        </a>
+          <a class="btn-ghost" href="#work">شوف شغلي</a>
         </div>
-        <p class="mono cred" data-scramble>STRATEGY / CONTENT / SOCIAL / CREATIVE</p>
+        <p class="mono cred" data-scramble>STRATEGY / CONTENT / SOCIAL / ADS</p>
       </div>
       <div class="hero-side" aria-hidden="true">
         <div class="scroll-cue mono"><span>Scroll</span><span class="sc-line"></span></div>
@@ -615,107 +732,143 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   </div>
 </section>
 
-<!-- ================= POSITIONING / CHAIN ================= -->
-<section class="sec" id="positioning" aria-label="Positioning">
+<section class="nums" aria-label="Numbers">
   <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>02</b> — Positioning</p>
-      <h2 class="ar-h">مش مجرد Content<span class="dot">.</span></h2>
-      <p class="sub">البيزنس في الغالب مش محتاج "بوستات أكتر". محتاج محتوى ليه معنى للبيزنس اللي وراه. السوشيال ميديا شغالة كـ Chain، وكل حلقة لازم تكون متماسكة.</p>
-    </div>
-
-    <div class="chain-scroll" id="chainScroll">
-      <div class="chain-sticky">
-        <p class="chain-read mono">Stage <b id="chainIdx">01</b> / 06 — <b id="chainName">BUSINESS</b><span class="bar"><i id="chainBar"></i></span></p>
-        <ol class="chain" id="chain">
-          <li class="cnode" data-name="Business"><small>01</small>Business</li><li class="carr" aria-hidden="true">→</li>
-          <li class="cnode" data-name="Audience"><small>02</small>Audience</li><li class="carr" aria-hidden="true">→</li>
-          <li class="cnode" data-name="Market"><small>03</small>Market</li><li class="carr" aria-hidden="true">→</li>
-          <li class="cnode" data-name="Message"><small>04</small>Message</li><li class="carr" aria-hidden="true">→</li>
-          <li class="cnode" data-name="Content"><small>05</small>Content</li><li class="carr" aria-hidden="true">→</li>
-          <li class="cnode" data-name="Action"><small>06</small>Action</li>
-        </ol>
-        <p class="chain-note reveal">لو حلقة واحدة اختفت، الـ Chain بيتكسر — وده بالضبط ليه كتير من الفيدز بيفضل مشغولة ومفيشة. أنا بشغل الـ Chain كامل، وبالترتيب.</p>
+    <div class="nums-grid">
+      <div class="num-cell reveal">
+        <span class="num-v">10,202</span>
+        <span class="num-l">متابع على لينكدإن</span>
+      </div>
+      <div class="num-cell reveal" style="--d:.08s">
+        <span class="num-v num-ph">—</span>
+        <span class="num-l">مشاريع وبراندات اشتغلت عليها</span>
+        <span class="num-note">قيد التحديث</span>
+      </div>
+      <div class="num-cell reveal" style="--d:.16s">
+        <span class="num-v num-ph">—</span>
+        <span class="num-l">حملات Meta Ads</span>
+        <span class="num-note">قيد التحديث</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SERVICES ================= -->
+<section class="sec" id="work" aria-label="Selected work">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>03</b> — Selected Work</p>
+      <h2 class="ar-h">شغل حقيقي، لبيزنس حقيقي<span class="dot">.</span></h2>
+      <p class="sub">نماذج من حسابات وحملات اشتغلت عليها، من الهوية للمحتوى.</p>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+      </div>
+</section>
+
 <section class="sec sec-alt" id="services" aria-label="Services">
   <div class="wrap">
     <div class="sec-head reveal ar">
-      <p class="slabel"><b>03</b> — Services</p>
-      <h2 class="ar-h">اللي بقدر أعمله ليك<span class="dot">.</span></h2>
-      <p class="sub">Strategy, content, and social media execution — كنظام واحد مش خدمات منفصلة.</p>
+      <p class="slabel"><b>04</b> — Services</p>
+      <h2 class="ar-h">أربع خدمات، شغل واحد متكامل<span class="dot">.</span></h2>
+      <p class="sub">من الاستراتيجية للإعلان، وكل خدمة بتكمل اللي قبلها.</p>
     </div>
 
-    <div class="svc-list">
-      <div class="svc reveal">
-        <span class="svc-num">01</span>
-        <h3>Social Media Management</h3>
-        <div class="svc-right">
-          <p class="svc-desc">إدارة السوشيال ميديا كقناة تسويقية مرتبطة بهدف واضح، مش مجرد جدول نشر.</p>
-          <div class="svc-tags"><span>Channel strategy</span><span>Publishing systems</span><span>Community</span><span>Reporting</span></div>
-        </div>
-        <span class="svc-arr" aria-hidden="true">→</span>
-      </div>
-      <div class="svc reveal" style="--d:.06s">
-        <span class="svc-num">02</span>
+    <div class="svc-grid">
+      <article class="svc-card" style="--d:0s">
+        <div class="sc-head"><span class="svc-num">01</span><span class="svc-arr" aria-hidden="true">→</span></div>
+        <h3>Social Media Marketing</h3>
+        <p class="svc-desc">إدارة حسابك كقناة بيع، مش جدول نشر. بخطط الشهر، وبكتب وأنشر، وبرد على المتابعين، وفي آخر الشهر بسلمك تقرير بيوضح إيه اللي اشتغل.</p>
+        <ul class="svc-sub">
+          <li>تخطيط شهري</li>
+          <li>كالندر محتوى</li>
+          <li>نشر وجدولة</li>
+          <li>إدارة كوميونيتي</li>
+          <li>تقارير</li>
+          <li>إعلانات</li>
+        </ul>
+      </article>
+      <article class="svc-card" style="--d:.12s">
+        <div class="sc-head"><span class="svc-num">02</span><span class="svc-arr" aria-hidden="true">→</span></div>
         <h3>Content Strategy</h3>
-        <div class="svc-right">
-          <p class="svc-desc">تحديد ما يجب أن نقوله، ولمين، وليه، وبأي Format — قبل أي تنفيذ.</p>
-          <div class="svc-tags"><span>Content pillars</span><span>Research</span><span>Messaging map</span><span>Calendar</span></div>
-        </div>
-        <span class="svc-arr" aria-hidden="true">→</span>
+        <p class="svc-desc">قبل أي بوست بحدد هقول إيه، ولمين، وليه. بتخرج بخطة محتوى فيها محاور واضحة ولغة براند ثابتة.</p>
+        <div class="svc-tags"><span>Content pillars</span><span>Audience</span><span>Messaging</span><span>Calendar</span></div>
+      </article>
+      <article class="svc-card" style="--d:.24s">
+        <div class="sc-head"><span class="svc-num">03</span><span class="svc-arr" aria-hidden="true">→</span></div>
+        <h3>Content Marketing</h3>
+        <p class="svc-desc">محتوى بيفيد العميل ويقنعه، مش بس بيعلن. سلاسل ومحتوى مكتوب بيجاوب على الأسئلة اللي العميل بيسألها قبل ما يشتري.</p>
+        <div class="svc-tags"><span>Value content</span><span>Series</span><span>Copy</span><span>Funnel</span></div>
+      </article>
+      <article class="svc-card" style="--d:.36s">
+        <div class="sc-head"><span class="svc-num">04</span><span class="svc-arr" aria-hidden="true">→</span></div>
+        <h3>Advertising</h3>
+        <p class="svc-desc">حملات Meta من أول الرسالة والـ Copy، لحد متابعة النتيجة وتعديلها.</p>
+        <div class="svc-tags"><span>Meta Ads</span><span>Ad copy</span><span>Messaging</span><span>Reporting</span></div>
+      </article>
+    </div>
+
+    <div class="svc-addon reveal" style="--d:.1s">
+      <div class="addon-copy">
+        <span class="addon-tag">خدمة إضافية <i>/</i> Add-on</span>
+        <h3>AI Design <span>تصميم بالـ AI</span></h3>
+        <p>تصميم بوستات وهوية بصرية بالـ AI لو معندكش مصمم أو عايز تقلل التكلفة، بجودة عالية.</p>
       </div>
-      <div class="svc reveal" style="--d:.12s">
-        <span class="svc-num">03</span>
-        <h3>Content Creation</h3>
-        <div class="svc-right">
-          <p class="svc-desc">أفكار، Copy، Carousels، محتوى ثابت، Short-form concepts، و Calls to action.</p>
-          <div class="svc-tags"><span>Copywriting</span><span>Carousels</span><span>Statics</span><span>Short-form</span></div>
-        </div>
-        <span class="svc-arr" aria-hidden="true">→</span>
-      </div>
-      <div class="svc reveal" style="--d:.18s">
-        <span class="svc-num">04</span>
-        <h3>Marketing Strategy</h3>
-        <div class="svc-right">
-          <p class="svc-desc">ربط السوشيال ميديا بالهدف التجاري، الجمهور، العرض، والـ Positioning.</p>
-          <div class="svc-tags"><span>Positioning</span><span>Funnels</span><span>Offers</span><span>Channel mix</span></div>
-        </div>
-        <span class="svc-arr" aria-hidden="true">→</span>
-      </div>
-      <div class="svc reveal" style="--d:.24s">
-        <span class="svc-num">05</span>
-        <h3>Creative Direction</h3>
-        <div class="svc-right">
-          <p class="svc-desc">تحويل الرسائل التسويقية إلى أفكار واتجاهات بصرية واضحة وقابلة للتنفيذ.</p>
-          <div class="svc-tags"><span>Campaigns</span><span>Art direction</span><span>Brand voice</span><span>Formats</span></div>
-        </div>
-        <span class="svc-arr" aria-hidden="true">→</span>
-      </div>
-      <div class="svc reveal" style="--d:.3s">
-        <span class="svc-num">06</span>
-        <h3>Paid Media Support</h3>
-        <div class="svc-right">
-          <p class="svc-desc">دعم الجانب الإبداعي والاستراتيجي للحملات المدفوعة عند الحاجة.</p>
-          <div class="svc-tags"><span>Ad creative</span><span>Hook testing</span><span>Landing messages</span><span>Briefs</span></div>
-        </div>
-        <span class="svc-arr" aria-hidden="true">→</span>
+      <div class="addon-gallery" aria-label="AI design samples">
+        <div class="addon-ph"><span>Sample 01</span></div>
+        <div class="addon-ph"><span>Sample 02</span></div>
+        <div class="addon-ph"><span>Sample 03</span></div>
+        <div class="addon-ph"><span>Sample 04</span></div>
+        <div class="addon-ph"><span>Sample 05</span></div>
+        <div class="addon-ph"><span>Sample 06</span></div>
       </div>
     </div>
   </div>
 </section>
+<section class="sec" id="results" aria-label="Results">
+  <div class="wrap">
+    <div class="sec-head reveal ar">
+      <p class="slabel"><b>05</b> — Results</p>
+      <h2 class="ar-h">نتايج حقيقية، من صفحة شغالة<span class="dot">.</span></h2>
+      <p class="sub">أرقام من إحصائيات الصفحة نفسها، شهر نوفمبر 2026.</p>
+    </div>
+    <div class="res-big">
+      <div class="res-cell reveal"><span class="res-v"><b data-rc="3.3" data-dec="1">0</b><em>M</em></span><span class="res-l">Views</span><span class="res-d">+728.2%</span></div>
+      <div class="res-cell reveal" style="--d:.08s"><span class="res-v"><b data-rc="1.09" data-dec="2">0</b><em>M</em></span><span class="res-l">Viewers</span><span class="res-d">+929.6%</span></div>
+      <div class="res-cell reveal" style="--d:.16s"><span class="res-v"><b data-rc="18.7" data-dec="1">0</b><em>K</em></span><span class="res-l">Content interactions</span><span class="res-d">+238.9%</span></div>
+    </div>
+    <p class="res-note mono">الزيادة مقارنة بالفترة السابقة، حسب Meta Business Suite.</p>
+    <div class="res-posts">
+      <article class="res-post reveal">
+        <div class="rp-top mono">POST · NOV 3</div>
+        <div class="rp-big">535.3K <small>views</small></div>
+        <ul><li><b>305.2K</b> viewers</li><li><b>5.6K</b> interactions</li><li><b>2.9K</b> likes</li><li><b>1.6K</b> comments</li><li><b>467</b> shares</li><li><b>540</b> saves</li></ul>
+      </article>
+      <article class="res-post reveal" style="--d:.1s">
+        <div class="rp-top mono">POST · NOV 12</div>
+        <div class="rp-big">1.1M <small>views</small></div>
+        <ul><li><b>595.2K</b> viewers</li><li><b>2.4K</b> interactions</li><li><b>1.0K</b> likes</li><li><b>602</b> comments</li><li><b>120</b> shares</li><li><b>687</b> saves</li></ul>
+      </article>
+    </div>
+    <div class="res-proof">
+      <p class="rp-cap mono">الإثبات: سكرينشوتس الإحصائيات زي ما هي (اضغط للتكبير)</p>
+      <div class="rp-grid">
+        <button class="rp-shot" data-full="assets/res-overview.jpg"><img src="assets/res-overview.jpg" alt="Content overview, November" ></button>
+        <button class="rp-shot" data-full="assets/res-views.jpg"><img src="assets/res-views.jpg" alt="Views and viewers chart" ></button>
+        <button class="rp-shot" data-full="assets/res-post1.jpg"><img src="assets/res-post1.jpg" alt="Post insights, 535.3K views" ></button>
+        <button class="rp-shot" data-full="assets/res-post2.jpg"><img src="assets/res-post2.jpg" alt="Post insights, 1.1M views" ></button>
+      </div>
+    </div>
+    <p class="res-src">أرقام حساب عميل، نوفمبر 2026.</p>
+  </div>
+</section>
+<div class="rp-modal" id="rpModal" hidden><button class="rp-x" aria-label="Close">×</button><img alt=""></div>
 
-<!-- ================= HOW I THINK ================= -->
+
 <section class="sec" id="think" aria-label="How I think">
   <div class="wrap">
     <div class="sec-head reveal ar">
-      <p class="slabel"><b>04</b> — Approach</p>
-      <h2 class="ar-h">أبدأ من البيزنس<span class="dot">.</span></h2>
-      <p class="sub">قبل ما أسأل "هننشر إيه؟" — بسأل أسئلة أهم.</p>
+      <p class="slabel"><b>06</b> — Business &amp; Clients</p>
+      <h2 class="ar-h">فهم البيزنس وعملائه<span class="dot">.</span></h2>
+      <p class="sub">الأسئلة اللي بسألها عن البيزنس وعملائه قبل ما نكتب أول كابشن.</p>
     </div>
 
     <div class="q-scroll" id="qScroll">
@@ -733,66 +886,10 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       </div>
     </div>
     <p class="think-out reveal">بعدها بس — وبعدها بس — بنتكلم عن البوستات. <b>الـ Content بييجي في الآخر، وعن قصد.</b></p>
-  </div>
-</section>
 
-<!-- ================= FRAMEWORK ================= -->
-<section class="sec sec-alt" id="framework" aria-label="Framework">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>05</b> — Framework</p>
-      <h2 class="ar-h">نظام واحد، 6 خطوات<span class="dot">.</span></h2>
-      <p class="sub">الـ Chain بالتفصيل. هكذا كل بوست بيكسب مكانه.</p>
+    <div class="sec-head reveal ar" style="margin-top:clamp(56px,8vw,96px)">
+      <h2 class="ar-h" style="font-size:clamp(1.6rem,3vw,2.4rem)">4 مبادئ بشتغل بيها<span class="dot">.</span></h2>
     </div>
-
-    <div class="fw" id="fw">
-      <div class="fw-line" aria-hidden="true"><i id="fwFill"></i></div>
-      <ol>
-        <li class="fw-item reveal">
-          <span class="fw-dot" aria-hidden="true"></span>
-          <span class="fw-num" aria-hidden="true">01</span>
-          <div><h3>BUSINESS</h3><p>نفهم البيزنس والهدف — العروض، نقاط القوة، التحديات، والفرص — قبل ما نلمس أي Platform.</p><span class="fw-tag">Inputs → Direction</span></div>
-        </li>
-        <li class="fw-item reveal">
-          <span class="fw-dot" aria-hidden="true"></span>
-          <span class="fw-num" aria-hidden="true">02</span>
-          <div><h3>AUDIENCE</h3><p>نفهم مين بنتكلم معاه، وإيه اللي بيأثر فعلًا على قراراته.</p><span class="fw-tag">Research → Insight</span></div>
-        </li>
-        <li class="fw-item reveal">
-          <span class="fw-dot" aria-hidden="true"></span>
-          <span class="fw-num" aria-hidden="true">03</span>
-          <div><h3>MARKET</h3><p>نرسم خريطة المنافسة والـ Category ونحدد المكان الفاضي اللي نقدر نتملكه فعلًا.</p><span class="fw-tag">Analysis → Position</span></div>
-        </li>
-        <li class="fw-item reveal">
-          <span class="fw-dot" aria-hidden="true"></span>
-          <span class="fw-num" aria-hidden="true">04</span>
-          <div><h3>MESSAGE</h3><p>نحول الـ Positioning إلى لغة واضحة تجاوب على السؤال الوحيد المهم: "ليه أنا يهمني؟"</p><span class="fw-tag">Position → Language</span></div>
-        </li>
-        <li class="fw-item reveal">
-          <span class="fw-dot" aria-hidden="true"></span>
-          <span class="fw-num" aria-hidden="true">05</span>
-          <div><h3>CONTENT</h3><p>نبني محتوى يشيل الرسالة بشكل متسق — Formats, voice, and rhythm — يقدر البيزنس يحافظ عليها فعلًا.</p><span class="fw-tag">Language → System</span></div>
-        </li>
-        <li class="fw-item reveal">
-          <span class="fw-dot" aria-hidden="true"></span>
-          <span class="fw-num" aria-hidden="true">06</span>
-          <div><h3>ACTION</h3><p>كل قطعة محتوى لازم تحرك حد تجاه نتيجة تجارية حقيقية. الاهتمام بدون اتجاه = زينة.</p><span class="fw-tag">System → Outcome</span></div>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SELECTED THINKING (was "Work") ================= -->
-<section class="sec" id="work" aria-label="Selected thinking">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>06</b> — Selected Thinking</p>
-      <h2 class="ar-h">إزاي بفكر قبل ما أنفذ<span class="dot">.</span></h2>
-      <p class="sub">بدل من Portfolio وهمي، هنا 4 مبادئ بشتغل بيها في أي مشروع. ده اللي بيميز الطريقة.</p>
-    </div>
-    <p class="work-note reveal">كل ما هنا تفكير حقيقي وطريقة عمل. لسه في بداية الطريق، لكن التفكير واضح والـ Execution مبني عليه. لو عندك مشروع حقيقي، خلينا نتكلم عنه في قسم الـ Contact.</p>
-
     <div class="thinking-list">
 
       <article class="think-card reveal">
@@ -836,63 +933,21 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
         <span class="think-num">04</span>
         <span class="think-label">STRATEGY → EXECUTION</span>
         <h3>الاستراتيجية مش PDF بيتقفل.</h3>
-        <p class="body">الاستراتيجية لازم تتحول إلى أفكار و Copy و Creative Direction و تصميم و نشر و مراجعة مستمرة. لو قعدت في ملف، مالهاش لازمة.</p>
+        <p class="body">الاستراتيجية لازم تتحول إلى أفكار و Copy ومحتوى و نشر و مراجعة مستمرة. لو قعدت في ملف، مالهاش لازمة.</p>
         <ul class="think-list">
           <li>Concepts → Copy</li>
-          <li>Visual direction</li>
+          <li>Content calendar</li>
           <li>Publishing systems</li>
           <li>Continuous review</li>
         </ul>
       </article>
 
     </div>
-  </div>
-</section>
 
-<!-- ================= DIFFERENTIATION ================= -->
-<section class="sec sec-alt" id="difference" aria-label="The difference">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>07</b> — Difference</p>
-      <h2 class="ar-h">مش هدفي إن الصفحة<br>تنشر أكتر<span class="dot">.</span></h2>
+    <div class="sec-head reveal ar" style="margin-top:clamp(56px,8vw,96px)">
+      <h2 class="ar-h" style="font-size:clamp(1.6rem,3vw,2.4rem)">وإزاي بنشتغل مع بعض<span class="dot">.</span></h2>
+      <p class="sub">عملية واضحة ومرتبة، من أول محادثة لحد التحسين المستمر.</p>
     </div>
-
-    <div class="diff-panels">
-      <div class="panel old reveal ar">
-        <span class="tag">The default mode</span>
-        <p>"لازم ننزل بوست النهارده."</p>
-        <span class="mono" style="color:var(--tx3)">Output بدون نية. النشاط هو الهدف.</span>
-      </div>
-      <div class="diff-arrow reveal" style="--d:.3s" aria-hidden="true"><span class="da-line"></span>→</div>
-      <div class="panel new reveal ar" style="--d:.45s">
-        <span class="tag">The intentional mode</span>
-        <p>"إيه اللي ممكن ننشره النهارده ويحرّك البيزنس خطوة لقدام؟"</p>
-        <span class="mono" style="color:var(--tx2)">كل بوست ليه وظيفة. وكل وظيفة مرتبطة بالبيزنس.</span>
-      </div>
-    </div>
-    <p class="diff-strip reveal">Same feed. <b>Different reason to post.</b></p>
-
-    <p class="diff-para reveal">في فرق كبير بين إنك تكون "نشيط" على السوشيال ميديا، وإنك تستخدمها بقصد. الفرق ده نظام. والنظام بيشتغل بس لما الـ 4 مجالات دول يتكلموا مع بعض فعلاً.</p>
-
-    <div class="venn reveal" aria-label="Overlap of four disciplines">
-      <div class="v-circ v1" style="--vd:0s"><span>Business thinking</span></div>
-      <div class="v-circ v2" style="--vd:2s"><span>Marketing strategy</span></div>
-      <div class="v-circ v3" style="--vd:4s"><span>Content</span></div>
-      <div class="v-circ v4" style="--vd:6s"><span>Creative execution</span></div>
-      <div class="v-core"><b>HARKA</b><small>The overlap is the job</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= HOW WE WORK (Client Journey) ================= -->
-<section class="sec" id="journey" aria-label="How we work">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>08</b> — How We Work</p>
-      <h2 class="ar-h">إزاي بنشتغل مع بعض<span class="dot">.</span></h2>
-      <p class="sub">عملية واضحة ومرتبة. من أول محادثة لحد التحسين المستمر. لا مفاجآت، لا تعقيد بلا لازمة.</p>
-    </div>
-
     <div class="journey" id="journeyGrid">
       <div class="journey-item">
         <span class="j-dot"></span>
@@ -910,7 +965,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
         <span class="j-dot"></span>
         <span class="j-num">03</span>
         <h3>Build</h3>
-        <p>نحوّل الاتجاه إلى Content, Copy, Creative &amp; Social Execution.</p>
+        <p>نحوّل الاتجاه إلى Content, Copy &amp; Social Execution.</p>
       </div>
       <div class="journey-item">
         <span class="j-dot"></span>
@@ -928,104 +983,19 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   </div>
 </section>
 
-<!-- ================= WHAT I BRING (Trust Section) ================= -->
-<section class="sec sec-alt" id="bring" aria-label="What I bring">
+<section class="sec" id="about" aria-label="About">
   <div class="wrap">
     <div class="sec-head reveal ar">
-      <p class="slabel"><b>09</b> — What I Bring</p>
-      <h2 class="ar-h">اللي باجيبه على الترابيزة<span class="dot">.</span></h2>
-      <p class="sub">أربع زوايا بتكمل بعض، مش مهارات منفصلة.</p>
-    </div>
-
-    <div class="bring-grid">
-      <div class="bring reveal">
-        <span class="b-icon">→ 01</span>
-        <h3>BUSINESS THINKING</h3>
-        <p>بفكر في الهدف التجاري قبل شكل الـ Content. لو البيزنس مش واضح، مفيش محتوى هينقذه.</p>
-      </div>
-      <div class="bring reveal" style="--d:.06s">
-        <span class="b-icon">→ 02</span>
-        <h3>STRATEGIC CONTENT</h3>
-        <p>ببني الـ Content على الجمهور، الرسالة، والـ Positioning — مش على الـ Trend اللي شغال النهارده.</p>
-      </div>
-      <div class="bring reveal" style="--d:.12s">
-        <span class="b-icon">→ 03</span>
-        <h3>CREATIVE EXECUTION</h3>
-        <p>بقدر أحول الفكرة إلى Copy، Concepts، Visuals، ومحتوى قابل للتنفيذ فعلاً من غير ما يضيع المعنى.</p>
-      </div>
-      <div class="bring reveal" style="--d:.18s">
-        <span class="b-icon">→ 04</span>
-        <h3>ONE CONNECTED APPROACH</h3>
-        <p>Strategy, Content, Social, and Creative — كلهم في شخص واحد، مش بين اتنين أو تلاتة بيتناقضوا.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TRAINING & CERTIFICATIONS ================= -->
-<section class="sec" id="certs" aria-label="Training and certifications">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>10</b> — Training &amp; Certifications</p>
-      <h2 class="ar-h">تدريب متخصص<span class="dot">.</span></h2>
-      <div class="cert-head">
-        <p>تدريب وشهادات متخصصة في التسويق الرقمي، السوشيال ميديا، صناعة المحتوى، والـ Copywriting. الشهادات هنا مش بديل عن الشغل — هي دليل على إن التعلم مبني على أساس، ومش مجرد اجتهاد عشوائي.</p>
-      </div>
-    </div>
-
-    <div class="cert-list">
-      <div class="cert reveal">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">Digital Marketing Strategy</span>
-        <a class="cert-view" href="#" aria-label="View Digital Marketing Strategy certificate">View Certificate <span>→</span></a>
-      </div>
-      <div class="cert reveal" style="--d:.04s">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">Social Media Strategies</span>
-        <a class="cert-view" href="#" aria-label="View Social Media Strategies certificate">View Certificate <span>→</span></a>
-      </div>
-      <div class="cert reveal" style="--d:.08s">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">Content Marketing</span>
-        <a class="cert-view" href="#" aria-label="View Content Marketing certificate">View Certificate <span>→</span></a>
-      </div>
-      <div class="cert reveal" style="--d:.12s">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">Copywriting</span>
-        <a class="cert-view" href="#" aria-label="View Copywriting certificate">View Certificate <span>→</span></a>
-      </div>
-      <div class="cert reveal" style="--d:.16s">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">AI for Content Marketing</span>
-        <a class="cert-view" href="#" aria-label="View AI for Content Marketing certificate">View Certificate <span>→</span></a>
-      </div>
-      <div class="cert reveal" style="--d:.2s">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">E-Marketing</span>
-        <a class="cert-view" href="#" aria-label="View E-Marketing certificate">View Certificate <span>→</span></a>
-      </div>
-      <div class="cert reveal" style="--d:.24s">
-        <span class="cert-provider">EYouth</span>
-        <span class="cert-name">Art of Copywriting</span>
-        <a class="cert-view" href="#" aria-label="View Art of Copywriting certificate">View Certificate <span>→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT ================= -->
-<section class="sec sec-alt" id="about" aria-label="About">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>11</b> — About</p>
-      <h2 class="ar-h">شوية عنّي<span class="dot">.</span></h2>
+      <p class="slabel"><b>07</b> — About</p>
+      <h2 class="ar-h">مين بيدير حسابك<span class="dot">.</span></h2>
     </div>
 
     <div class="about-grid">
       <div class="about-copy reveal ar">
-        <p>أنا بفكر في السوشيال ميديا كجزء من البيزنس، <b>مش كجزء منفصل عنه.</b></p>
-        <p>بشتغل عند تقاطع الـ Marketing, Social Media, Content, والـ Creative Execution. اهتمامي الأساسي هو فهم البيزنس، والجمهور، والسوق، ثم تحويل الفهم ده إلى رسائل ومحتوى قابل للتنفيذ.</p>
-        <p>HARKA ممارسة مستقلة ومركّزة — عقل واحد على الـ Chain كامل، عشان مفيش حاجة تضيع بين "شخص الـ Strategy" و "شخص الـ Posting".</p>
+        <p>أنا إبراهيم فيض، <b>Digital Marketing Specialist.</b> بشتغل على السوشيال ميديا والمحتوى والإعلانات، وبحب أبدأ أي شغل من سؤال بسيط: البيزنس ده محتاج يبيع إيه، ولمين؟</p>
+        <p>بعد كده بخطط المحتوى، وبكتب، وأنشر، وأتابع الأرقام. نفس الشخص من أول الخطة لحد التقرير، فمفيش حاجة بتضيع بين اتنين.</p>
+        <p>الشغل شهري أو على مشاريع، والحساب مرن حسب نوع الشغل.</p>
+        <p>متدرّب على التسويق الرقمي: 7 كورسات من EYouth في السوشيال ميديا والمحتوى والـ Copywriting.</p>
         <ul class="approach">
           <li class="reveal"><i>01</i>أبدأ من البيزنس.</li>
           <li class="reveal" style="--d:.08s"><i>02</i>أفهم الجمهور.</li>
@@ -1036,11 +1006,9 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       </div>
 
       <aside class="notes reveal" style="--d:.15s">
-        <span class="stamp">HARKA® — No fluff</span>
-        <div class="nrow"><span>Focus</span><b>سوشيال ميديا و Content بمنهج Business-First</b></div>
-        <div class="nrow"><span>Mode</span><b>ممارسة مستقلة — Strategist واحد، ولا Handoffs</b></div>
-        <div class="nrow"><span>Works with</span><b>مؤسسين وفرق صغيرة عندهم حاجة حقيقية يقولوها</b></div>
-        <div class="nrow"><span>Non-negotiable</span><b>لا Vanity metrics. لا Content بدون نية.</b></div>
+        <span class="stamp">Ebrahim Faid</span>
+        <div class="nrow"><span>Focus</span><b>Social media, content strategy, Meta Ads</b></div>
+        <div class="nrow"><span>Format</span><b>شهري ومشاريع، والحساب مرن حسب نوع الشغل</b></div>
         <div class="principles">
           <h4>مبادئ الشغل</h4>
           <ul>
@@ -1053,98 +1021,20 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       </aside>
     </div>
 
+    <div class="cap-tags reveal"><p class="slabel">Toolkit</p><div class="svc-tags"><span>Social Media Strategy</span><span>Social Media Management</span><span>Content Strategy</span><span>Copywriting</span><span>Content Planning</span><span>Marketing Analysis</span><span>Audience Research</span><span>Competitor Analysis</span><span>Paid Media Support</span></div></div>
     <p class="about-quote reveal">لو الـ Strategy مش قادرة تواجه البيزنس الحقيقي، <b>كانت من الأول مش Strategy.</b></p>
   </div>
 </section>
 
-<!-- ================= CAPABILITIES ================= -->
-<section class="sec" id="capabilities" aria-label="Capabilities">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>12</b> — Capabilities</p>
-      <h2 class="ar-h">كل اللي النظام محتاجه<span class="dot">.</span></h2>
-    </div>
-
-    <div class="caps-count reveal">
-      <b><span data-count="12">0</span></b>
-      <span>Capability, in one connected practice — toolkit, not résumé</span>
-    </div>
-
-    <ul class="caps-list">
-      <li class="reveal"><i>01</i>Social Media Strategy<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.04s"><i>02</i>Social Media Management<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.08s"><i>03</i>Content Strategy<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.12s"><i>04</i>Copywriting<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.16s"><i>05</i>Content Planning<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.2s"><i>06</i>Creative Direction<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.24s"><i>07</i>Visual Content<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.28s"><i>08</i>Marketing Analysis<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.32s"><i>09</i>Audience Research<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.36s"><i>10</i>Competitor Analysis<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.4s"><i>11</i>Campaign Creative<span class="ca">→</span></li>
-      <li class="reveal" style="--d:.44s"><i>12</i>Paid Media Support<span class="ca">→</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= BELIEF ================= -->
-<section class="sec belief" id="belief" aria-label="Belief">
-  <div class="wrap ar">
-    <p class="slabel reveal"><b>13</b> — Belief</p>
-    <p class="belief-line" id="beliefLine">السوشيال ميديا مش المفروض تكون موجودة عشان كل البيزنس عنده صفحة سوشيال ميديا. المفروض تكون موجودة عشان بتؤدي شغل فعلي للبيزنس.</p>
-
-    <div class="imp-list" style="direction:ltr">
-      <div class="imp reveal"><i>01</i><b>Get Attention.</b></div>
-      <div class="imp reveal" style="--d:.06s"><i>02</i><b>Build Trust.</b></div>
-      <div class="imp reveal" style="--d:.12s"><i>03</i><b>Communicate Value.</b></div>
-      <div class="imp reveal" style="--d:.18s"><i>04</i><b>Create Demand.</b></div>
-      <div class="imp reveal" style="--d:.24s"><i>05</i><b>Drive Action.</b></div>
-    </div>
-    <p class="belief-foot reveal">That's the standard. Everything else is decoration.</p>
-  </div>
-</section>
-
-<!-- ================= WHAT HAPPENS NEXT (Micro-funnel) ================= -->
-<section class="sec sec-alt" id="next" aria-label="What happens next">
-  <div class="wrap">
-    <div class="sec-head reveal ar">
-      <p class="slabel"><b>14</b> — What Happens Next</p>
-      <h2 class="ar-h">إيه اللي هيحصل لو تواصلت<span class="dot">.</span></h2>
-      <p class="sub">3 خطوات بسيطة. لا ضغط، لا التزام مسبق. مجرد محادثة واضحة نشوف بيها إذا كان التعاون يناسب الطرفين.</p>
-    </div>
-
-    <div class="wn-wrap">
-      <div class="wn-item reveal ar">
-        <span class="wn-num">01</span>
-        <h3>YOU TELL ME ABOUT THE BUSINESS</h3>
-        <p>نبذة سريعة عن البيزنس، الوضع الحالي، والهدف اللي عايز توصله. تقدر تبعتها على WhatsApp مباشرة.</p>
-      </div>
-      <div class="wn-arrow reveal" aria-hidden="true">→</div>
-      <div class="wn-item reveal ar" style="--d:.1s">
-        <span class="wn-num">02</span>
-        <h3>WE HAVE A CONVERSATION</h3>
-        <p>نتكلم عن التحديات والفرص، ونحدد مع بعض إذا كان التعاون مناسب للطرفين فعلاً. لو مش مناسب، هقولك بصراحة.</p>
-      </div>
-      <div class="wn-arrow reveal" aria-hidden="true">→</div>
-      <div class="wn-item reveal ar" style="--d:.2s">
-        <span class="wn-num">03</span>
-        <h3>WE DEFINE THE NEXT STEP</h3>
-        <p>لو في Match، نحدد نطاق الشغل وطريقة العمل والخطوة التالية بوضوح قبل ما نبدأ أي حاجة.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
 <section class="cta" id="contact" aria-label="Contact">
   <div class="cta-gridbg" aria-hidden="true"></div>
   <div class="cta-glow" aria-hidden="true"></div>
   <div class="wrap ar">
     <div class="cta-in">
-      <p class="slabel reveal"><b>15</b> — Contact</p>
-      <h2 class="ar-h reveal" style="--d:.1s">خلينا نتكلم عن البيزنس<span class="dot">.</span></h2>
-      <p class="lead reveal" style="--d:.2s">لو محتاج حد يتعامل مع السوشيال ميديا من زاوية التسويق والبيزنس، مش مجرد تنفيذ المحتوى، ابعتلي تفاصيل مشروعك ونشوف إزاي نقدر نبدأ.</p>
-      <p class="sub reveal" style="--d:.28s">قولي عن البيزنس بتاعك، فين أنت النهارده، وإيه اللي عايز تحققه. المحادثة على WhatsApp، وسريعة.</p>
+      <p class="slabel reveal"><b>08</b> — Contact</p>
+      <h2 class="ar-h reveal" style="--d:.1s">قولي عن البيزنس بتاعك<span class="dot">.</span></h2>
+      <p class="lead reveal" style="--d:.2s">ابعتلي نبذة قصيرة: بتبيع إيه، ولمين، وفين وصلت على السوشيال ميديا دلوقتي. هرد عليك بخطوة واضحة، من غير التزام.</p>
+      <ol class="next-steps reveal" style="--d:.3s"><li><i>01</i><b>تبعتلي نبذة عن البيزنس</b><span>بتبيع إيه، ولمين، وعايز توصل لإيه.</span></li><li><i>02</i><b>نتكلم ونشوف الشغل مناسب ولا لأ</b><span>مكالمة أو رسايل، على راحتك.</span></li><li><i>03</i><b>أبعتلك خطة وسعر واضحين</b><span>قبل ما نبدأ أي حاجة.</span></li></ol>
       <div class="cta-buttons reveal" style="--d:.36s">
         <a class="btn" href="#" id="ctaWa">
           <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5 4.5 1.8.8 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.2-.2-.4-.3-.7-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.7-1.2-4.3 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.7 8.1-8.3 8.1z"/></svg>
@@ -1183,8 +1073,8 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="#top" class="logo">HARKA<i></i></a>
-        <p>Business-First Social Media &amp; Marketing.<b>Strategy. Content. Growth.</b></p>
+        <a href="#top" class="logo">EBRAHIM FAID<i></i></a>
+        <p>Social Media Strategy &amp; Management.<b>Monthly &amp; project-based.</b></p>
         <div class="foot-social">
           <a href="https://wa.me/201501038418" target="_blank" rel="noopener" class="wa">WhatsApp</a>
           <a href="https://www.linkedin.com/in/ebrahim-faid/" target="_blank" rel="noopener">LinkedIn</a>
@@ -1194,26 +1084,40 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       <div class="foot-col">
         <h5>Navigate</h5>
         <a href="#work">Work</a>
-        <a href="#think">Approach</a>
         <a href="#services">Services</a>
+        <a href="#think">Approach</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="foot-col">
-        <h5>The Chain</h5>
-        <a href="#positioning">Business → Audience</a>
-        <a href="#framework">Market → Message</a>
-        <a href="#belief">Content → Action</a>
+        <h5>More</h5>
+        <a href="https://www.linkedin.com/in/ebrahim-faid/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:ebrahimfaid703@gmail.com">Email</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 HARKA — All rights reserved</span>
-      <span>Designed as a system. Built to convert.</span>
+      <span>© 2026 Ebrahim Faid</span>
+      <span>Social media, content and Meta Ads</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
+<script>
+/* Add a project's images by listing files from assets/work/ in `images`. No images = placeholder tile. */
+(function(){
+const WORKS=[
+ {tag:'Personal brand',title:'YouTube channel launch',desc:'Positioning and a content plan for a personal-brand channel launch.',role:'Content plan and positioning',images:[]},
+ {tag:'Local business',title:'Payment services social launch',desc:'A launch series for a new service: one message per post, clear contact details.',role:'Content plan and copy',images:[]},
+ {tag:'Entertainment venue',title:'Gaming cafe opening campaign',desc:'Opening announcement and engagement posts built on the venue\'s own photos and best sellers.',role:'Content plan and copy',images:[]},
+ {tag:'Healthcare',title:'Speech and skills center social launch',desc:'Services overview and themed posts in a warm, family-facing tone.',role:'Social media content',images:[]},
+ {tag:'Automotive services',title:'Educational post series',desc:'Question-led posts that build trust before the sales message, each ending with one call to action.',role:'Content planning',images:[]},
+ {tag:'Retail',title:'Five-part post format',desc:'A repeatable post structure: hook, three steps, contact line.',role:'Content system',images:[]}
+];
+const g=document.getElementById('projGrid');
+g.innerHTML=WORKS.map((w,i)=>`<article class="proj-card reveal" style="--d:${(i%3)*.08}s">${w.images.length?`<div class="proj-shots">${w.images.map(x=>`<img src="assets/work/${x}" alt="${w.title}" loading="lazy">`).join('')}</div>`:`<div class="proj-ph">${w.tag}</div>`}<div class="proj-body"><span class="think-label">${w.tag}</span><h3>${w.title}</h3><p>${w.desc}</p><p class="proj-role"><b>My role:</b> ${w.role}</p></div></article>`).join('');
+})();
+</script>
 <script>
 (function(){
 "use strict";
@@ -1427,5 +1331,26 @@ window.addEventListener('resize',onScroll);
 update();
 })();
 </script>
-</body>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.svc-card'));
+  if(!cards.length||!('IntersectionObserver' in window)){cards.forEach(function(c){c.classList.add('in')});return;}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting);});},{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+  cards.forEach(function(c){o.observe(c)});
+})();
+</script>
+<script>
+(function(){
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('[data-rc]');
+function fmt(el,v){el.textContent=v.toFixed(+el.dataset.dec)}
+function run(el){var T=+el.dataset.rc,t0=performance.now(),d=1400;if(RM){fmt(el,T);return}
+ (function st(t){var p=Math.min(1,(t-t0)/d);fmt(el,T*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)})(t0)}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);o.unobserve(e.target)}})},{threshold:.5});els.forEach(function(e){o.observe(e)})}else els.forEach(function(e){fmt(e,+e.dataset.rc)});
+var m=document.getElementById('rpModal'),mi=m.querySelector('img');
+document.querySelectorAll('.rp-shot').forEach(function(b){b.addEventListener('click',function(){mi.src=b.dataset.full;m.hidden=false})});
+m.addEventListener('click',function(){m.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.hidden=true});
+})();
+</script></body>
 </html>
