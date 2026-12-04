@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HARKA — Business-First Social Media & Marketing</title>
-<meta name="description" content="حركة تساعد البيزنس على بناء Social Media و Content بمنهج يبدأ من أهداف البيزنس، الجمهور، السوق، والرسالة.">
+<title>Ebrahim Faid — Social Media & Digital Marketing Specialist</title>
+<meta name="description" content="Ebrahim Faid — social media and digital marketing specialist. Content strategy, social media management, creative direction and Meta Ads support, built from the business goal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -504,6 +504,22 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:clamp(50px
   .q-sticky,.chain-sticky{position:static;min-height:0;padding:40px 20px}
   .grain{animation:none}
 }
+
+/* work projects */
+.proj-grid{margin-top:clamp(30px,5vh,60px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px)}
+.proj-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .5s}
+.proj-card:hover{transform:translateY(-6px);border-color:rgba(199,243,107,.4)}
+.proj-shots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--line)}
+.proj-shots img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.proj-ph{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at top right,rgba(199,243,107,.1),transparent 60%),#101010;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3)}
+.proj-body{padding:clamp(22px,2.6vw,32px);direction:ltr;text-align:left}
+.proj-body .think-label{display:block;margin-bottom:10px}
+.proj-body h3{font-family:var(--disp);font-weight:900;font-size:1.35rem;line-height:1.15;text-transform:none;margin-bottom:12px}
+.proj-body p{color:var(--tx2);font-size:.95rem;line-height:1.7}
+.proj-role{margin-top:14px;font-size:.88rem;color:var(--tx)}
+.proj-role b{color:var(--lime);font-weight:600}
+@media(max-width:1000px){.proj-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.proj-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -521,7 +537,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a href="#top" class="logo">HARKA<i></i></a>
+    <a href="#top" class="logo">EBRAHIM FAID<i></i></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#think">Approach</a>
@@ -544,7 +560,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   <a href="#about"><small>04</small>About</a>
   <a href="#contact"><small>05</small>Contact</a>
   <a href="#" class="mnav-wa" id="mnavWa"><small>→</small>Let's Talk on WhatsApp</a>
-  <div class="mnav-meta mono">HARKA® — Strategy. Content. Growth.</div>
+  <div class="mnav-meta mono">Ebrahim Faid — Strategy. Content. Growth.</div>
 </nav>
 
 <main id="top">
@@ -564,7 +580,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   <div class="wrap hero-inner ar">
     <p class="hero-status mono">
       <span class="pulse" aria-hidden="true"></span>
-      HARKA® — Business-First Social Media
+      Ebrahim Faid — Business-First Social Media
       <span class="sep">/</span>
       <span class="open" data-scramble>Available for select projects</span>
     </p>
@@ -784,15 +800,18 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
 </section>
 
 <!-- ================= SELECTED THINKING (was "Work") ================= -->
-<section class="sec" id="work" aria-label="Selected thinking">
+<section class="sec" id="work" aria-label="Selected work">
   <div class="wrap">
     <div class="sec-head reveal ar">
-      <p class="slabel"><b>06</b> — Selected Thinking</p>
-      <h2 class="ar-h">إزاي بفكر قبل ما أنفذ<span class="dot">.</span></h2>
-      <p class="sub">بدل من Portfolio وهمي، هنا 4 مبادئ بشتغل بيها في أي مشروع. ده اللي بيميز الطريقة.</p>
+      <p class="slabel"><b>06</b> — Selected Work</p>
+      <h2 class="ar-h">أعمالي ونماذج من شغلي<span class="dot">.</span></h2>
+      <p class="sub">Social media content, brand assets and content systems for local businesses and personal brands.</p>
     </div>
-    <p class="work-note reveal">كل ما هنا تفكير حقيقي وطريقة عمل. لسه في بداية الطريق، لكن التفكير واضح والـ Execution مبني عليه. لو عندك مشروع حقيقي، خلينا نتكلم عنه في قسم الـ Contact.</p>
-
+    <div class="proj-grid" id="projGrid"></div>
+    <div class="sec-head reveal ar" style="margin-top:clamp(56px,8vw,96px)">
+      <h2 class="ar-h" style="font-size:clamp(1.6rem,3vw,2.4rem)">وإزاي بفكر قبل ما أنفذ<span class="dot">.</span></h2>
+      <p class="sub">4 مبادئ بشتغل بيها في أي مشروع.</p>
+    </div>
     <div class="thinking-list">
 
       <article class="think-card reveal">
@@ -879,7 +898,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       <div class="v-circ v2" style="--vd:2s"><span>Marketing strategy</span></div>
       <div class="v-circ v3" style="--vd:4s"><span>Content</span></div>
       <div class="v-circ v4" style="--vd:6s"><span>Creative execution</span></div>
-      <div class="v-core"><b>HARKA</b><small>The overlap is the job</small></div>
+      <div class="v-core"><b>EBRAHIM</b><small>The overlap is the job</small></div>
     </div>
   </div>
 </section>
@@ -1025,7 +1044,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       <div class="about-copy reveal ar">
         <p>أنا بفكر في السوشيال ميديا كجزء من البيزنس، <b>مش كجزء منفصل عنه.</b></p>
         <p>بشتغل عند تقاطع الـ Marketing, Social Media, Content, والـ Creative Execution. اهتمامي الأساسي هو فهم البيزنس، والجمهور، والسوق، ثم تحويل الفهم ده إلى رسائل ومحتوى قابل للتنفيذ.</p>
-        <p>HARKA ممارسة مستقلة ومركّزة — عقل واحد على الـ Chain كامل، عشان مفيش حاجة تضيع بين "شخص الـ Strategy" و "شخص الـ Posting".</p>
+        <p>أنا ممارس مستقل ومركّز — عقل واحد على الـ Chain كامل، عشان مفيش حاجة تضيع بين "شخص الـ Strategy" و "شخص الـ Posting".</p>
         <ul class="approach">
           <li class="reveal"><i>01</i>أبدأ من البيزنس.</li>
           <li class="reveal" style="--d:.08s"><i>02</i>أفهم الجمهور.</li>
@@ -1036,7 +1055,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       </div>
 
       <aside class="notes reveal" style="--d:.15s">
-        <span class="stamp">HARKA® — No fluff</span>
+        <span class="stamp">Ebrahim Faid — No fluff</span>
         <div class="nrow"><span>Focus</span><b>سوشيال ميديا و Content بمنهج Business-First</b></div>
         <div class="nrow"><span>Mode</span><b>ممارسة مستقلة — Strategist واحد، ولا Handoffs</b></div>
         <div class="nrow"><span>Works with</span><b>مؤسسين وفرق صغيرة عندهم حاجة حقيقية يقولوها</b></div>
@@ -1183,7 +1202,7 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="#top" class="logo">HARKA<i></i></a>
+        <a href="#top" class="logo">EBRAHIM FAID<i></i></a>
         <p>Business-First Social Media &amp; Marketing.<b>Strategy. Content. Growth.</b></p>
         <div class="foot-social">
           <a href="https://wa.me/201501038418" target="_blank" rel="noopener" class="wa">WhatsApp</a>
@@ -1207,13 +1226,28 @@ window.WA_URL=`https://wa.me/${window.WA_NUMBER}?text=${window.WA_MSG}`;
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 HARKA — All rights reserved</span>
+      <span>© 2026 Ebrahim Faid — All rights reserved</span>
       <span>Designed as a system. Built to convert.</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
+<script>
+/* Add a project's images by listing files from assets/work/ in `images`. No images = placeholder tile. */
+(function(){
+const WORKS=[
+ {tag:'Personal brand',title:'YouTube channel identity',desc:'Channel cover, avatar, logo, visual identity guide and content plan for a personal-brand launch.',role:'Content plan and brand direction',images:[]},
+ {tag:'Local business',title:'Payment services social launch',desc:'A launch post series that explains a new service fast: one message per post, one bold colour system, clear contact details.',role:'Content plan, copy and creative direction',images:[]},
+ {tag:'Entertainment venue',title:'Gaming cafe opening campaign',desc:'Opening announcement and engagement posts built around the venue photography and its best-selling features.',role:'Content plan and creative direction',images:[]},
+ {tag:'Healthcare',title:'Speech and skills center brand kit',desc:'Logo, services overview and themed posts in a friendly, family-facing palette.',role:'Social media kit',images:[]},
+ {tag:'Automotive services',title:'Educational post series',desc:'Question-led posts that build trust before the sales message, with one call to action each.',role:'Content planning and design direction',images:[]},
+ {tag:'Retail',title:'Premium carousel system',desc:'A repeatable five-slide carousel template: hook, three steps, contact slide.',role:'Content system and templates',images:[]}
+];
+const g=document.getElementById('projGrid');
+g.innerHTML=WORKS.map((w,i)=>`<article class="proj-card reveal" style="--d:${(i%3)*.08}s">${w.images.length?`<div class="proj-shots">${w.images.map(x=>`<img src="assets/work/${x}" alt="${w.title}" loading="lazy">`).join('')}</div>`:`<div class="proj-ph">${w.tag}</div>`}<div class="proj-body"><span class="think-label">${w.tag}</span><h3>${w.title}</h3><p>${w.desc}</p><p class="proj-role"><b>My role:</b> ${w.role}</p></div></article>`).join('');
+})();
+</script>
 <script>
 (function(){
 "use strict";
